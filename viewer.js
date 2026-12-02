@@ -507,7 +507,7 @@ function updateLabels() {
     return !ray.intersectObject(world, true).some(shown);
   };
   const all = B.ways().map((w) => ({ id: w.id, w, p: screen(w.x, w.y, w.z) })).filter(({ w, p }) => p && clearTo(w.x, w.y, w.z, 0.2));
-  for (const s of stops.filter(here)) {
+  for (const s of stops.filter((o) => here(o) && (o.area || (o.sid ?? o.id) !== 'entrada'))) {   // a flat's entrance: no marker, its door goes out
     const d = Math.hypot(s.pos[0] - pose.x, s.pos[1] - pose.y), z = up(s), p = d <= 8 && d > 0.5 && screen(s.pos[0], s.pos[1], z) && screen(s.pos[0], s.pos[1], z + 1.1);
     if (p && clearTo(s.pos[0], s.pos[1], z + 0.05, 0.05)) all.push({ id: `stop ${s.id}`, s, p });
   }

@@ -330,7 +330,9 @@ export function walkTo(spot) {
   if (path) go(startWalk(net, v.pose, path), spot);
   return true;
 }
-export function through(d) {   // a tap on a door: a zone's door stays shut, and its label's button crosses (ways)
+export function through(d) {   // a tap on a door. A zone's door stays shut, and a tap anywhere on it crosses as its button does (Aubin, 2 Dec)
+  const side = d.link.pair.find((f) => f.id === v.pose.floor), other = side && d.link.pair.find((f) => f !== side);
+  if (other && other.area !== side.area) return v.cross(across(d.link, other), other.area);
   if (!F.drawn(net, d.link)) return;
   const to = beyond(d, v.pose.floor), end = F.standing(net, to.floor, to.x, to.y, 1.25, true), path = end && F.way(net, v.pose, end, true);
   if (path) go(startWalk(net, v.pose, path), end, d); else d.asked = false;

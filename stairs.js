@@ -3,7 +3,7 @@
 import { climbing, follow, height, isOpen, isStairs, smooth, turn, way, world } from './floors.js';
 import { walkable } from './walk.js';
 
-const FLAT = 1.4, STAIRS = 0.8, TURNING = 0.5;   // metres a second along the plan: level floor, stairs, half landing until the view has turned
+const FLAT = 1.4, STAIRS = 1.1, TURNING = 0.7;   // metres a second along the plan: level floor, stairs, half landing until the view has turned (was 0.8 and 0.5: Aubin, 2 Dec)
 const CHANGE = 300;                              // ms a change of speed takes
 const TURN = 60, TILT = 10, AHEAD = 0.5;         // degrees a second the view may turn and tilt; it looks this many metres along the way
 const PITCH = { up: 4, down: -8 };
