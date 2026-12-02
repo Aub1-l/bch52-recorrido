@@ -564,6 +564,7 @@ function cut(to, normal) {  // reduced motion, or a jump whose straight line cro
 }
 // Glide to a pose (any of x, y, yaw, pitch). walk: go there on foot, round walls and furniture (walk.js route); where no way
 // exists (a tap inside the shower), head straight for it and stop at the first obstacle. normal: a zoomed photo goes back to normal.
+export const WALK = { speed: 1.6, min: 700, max: 10000 };   // a walk to a clicked spot, m/s and ms (Aubin, 2 Dec); tests compare cameras at the older 2.4
 export function glideTo(to, { walk = false, ms, photo: keep = false, normal = false } = {}) {
   B.stop();
   const target = { ...pose, ...to };
@@ -582,7 +583,7 @@ export function glideTo(to, { walk = false, ms, photo: keep = false, normal = fa
     if (n) [target.x, target.y] = on(i);
   }
   if (reduced.matches || target.floor !== pose.floor || (!walk && d > 0.01 && !clear(pose, target))) return cut(target, normal);
-  glide = { from: { ...pose }, to: target, path, along, d, dyaw: turn(pose.yaw, target.yaw), t0: performance.now(), ms: (ms ?? (walk ? clamp(d / 2.4 * 1000, 600, 8000) : clamp(d / 3.5 * 1000, 600, 1400))) / (B.quick?.() ?? 1), walk, planned: !!way, last: 0, stuck: false, looks: 'yaw' in to };
+  glide = { from: { ...pose }, to: target, path, along, d, dyaw: turn(pose.yaw, target.yaw), t0: performance.now(), ms: (ms ?? (walk ? (B.quick?.() > 1 ? clamp(d / 2.4 * 1000, 600, 8000) : clamp(d / WALK.speed * 1000, WALK.min, WALK.max)) : clamp(d / 3.5 * 1000, 600, 1400))) / (B.quick?.() ?? 1), walk, planned: !!way, last: 0, stuck: false, looks: 'yaw' in to };
   if (normal && !still) zoomTo(1, glide.ms / 1000);
 }
 // photo: a jump (marker, label, row, plan room) that also opens the stop's photo, if one matches.
