@@ -582,7 +582,7 @@ export function glideTo(to, { walk = false, ms, photo: keep = false, normal = fa
     if (n) [target.x, target.y] = on(i);
   }
   if (reduced.matches || target.floor !== pose.floor || (!walk && d > 0.01 && !clear(pose, target))) return cut(target, normal);
-  glide = { from: { ...pose }, to: target, path, along, d, dyaw: turn(pose.yaw, target.yaw), t0: performance.now(), ms: ms ?? (walk ? clamp(d / 2.4 * 1000, 600, 8000) : clamp(d / 3.5 * 1000, 600, 1400)), walk, planned: !!way, last: 0, stuck: false, looks: 'yaw' in to };
+  glide = { from: { ...pose }, to: target, path, along, d, dyaw: turn(pose.yaw, target.yaw), t0: performance.now(), ms: (ms ?? (walk ? clamp(d / 2.4 * 1000, 600, 8000) : clamp(d / 3.5 * 1000, 600, 1400))) / (B.quick?.() ?? 1), walk, planned: !!way, last: 0, stuck: false, looks: 'yaw' in to };
   if (normal && !still) zoomTo(1, glide.ms / 1000);
 }
 // photo: a jump (marker, label, row, plan room) that also opens the stop's photo, if one matches.
@@ -752,7 +752,7 @@ function move(dt) {
   if (rot) { pose.yaw += rot * dt; state.turned += Math.abs(rot * dt); }
   if (fd || sd) {
     glide = null; held = null; B.stop();
-    const a = pose.yaw * DEG, p = B.pace(Math.hypot(fd, sd), dt);
+    const a = pose.yaw * DEG, p = B.pace(Math.hypot(fd, sd), dt) * (B.quick?.() ?? 1);
     const dx = (Math.cos(a) * fd + Math.sin(a) * sd) * p, dy = (Math.sin(a) * fd - Math.cos(a) * sd) * p;
     want = [dx, dy];
     const from = [pose.x, pose.y];

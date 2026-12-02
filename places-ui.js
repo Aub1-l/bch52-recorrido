@@ -4,7 +4,7 @@
 import { atOf, nearestStop, spaceOf } from './address.js';
 import { isStairs } from './floors.js';
 import { makeJournal } from './journal.js';
-import { flatLabels, ORDER, planLevel, planSvg } from './levels.js';
+import { flatLabels, inside, ORDER, planLevel, planSvg } from './levels.js';
 import { makeOnce } from './limits.js';
 import { placeText } from './places.js';
 import { makeTravel } from './travel.js';
@@ -54,10 +54,11 @@ export function makePlaces(ui) {
     if (key === drawn) return;
     drawn = key;
     const svg = (l, mark = null) => planSvg(levels, l, { here: l === level, flat, floor: V.pose.floor, room: ui.room(), picked: mark });
-    // A flat's number jumps to it, on the wide mini-map (3.3) and in the sheet; in the sheet a tap on a flat goes there too (Aubin, 2 Dec)
-    const full = (l, go) => `<div class="planbox">${svg(l, picked)}${flatLabels(levels, l).map((f) => `<b${go && f.id !== flat && ui.flatStops(f.id).length ? ` data-goflat="${f.id}"` : ''} style="left:${(f.left * 100).toFixed(1)}%;top:${(f.top * 100).toFixed(1)}%">${f.id}</b>`).join('')}</div>`;
+    // In the sheet a flat's number or a tap on the flat goes there (Aubin, 2 Dec). On the wide mini-map ui.js reads the click by its place on the
+    // plan (flatAt), so its numbers let clicks through. On the visitor's level, data-x/y let ui.js hide a number the marker passes under.
+    const full = (l, go) => `<div class="planbox">${svg(l, picked)}${flatLabels(levels, l).map((f) => `<b${go && f.id !== flat && ui.flatStops(f.id).length ? ` data-goflat="${f.id}"` : ''} ${l === level ? ` data-x="${f.x.toFixed(2)}" data-y="${f.y.toFixed(2)}"` : ''} style="left:${(f.left * 100).toFixed(1)}%;top:${(f.top * 100).toFixed(1)}%">${f.id}</b>`).join('')}</div>`;
     $('chip').innerHTML = svg(level);
-    $('mapplan').innerHTML = full(view, true);
+    $('mapplan').innerHTML = full(view, false);
     $('roomsPlan').innerHTML = full(view, true);
     $('planName').textContent = t(`level.${view}`);
     for (const b of document.querySelectorAll('[data-level]')) {
@@ -266,6 +267,15 @@ export function makePlaces(ui) {
     },
     panel: () => { document.documentElement.classList.toggle('lift-open', ui.open().includes($('lift'))); journal?.sync(); },
     reopened: () => { chosen = null; picked = null; drawn = ''; draw(); },
+    flatAt(x, y) {   // the flat on the shown level's plan at a point in metres: its outline or one of its rooms
+      const d = levels?.levels[shown()];
+      return Object.entries(d?.flats ?? {}).find(([, f]) => (f.outline.length && inside(f.outline, x, y)) || f.rooms.some((r) => inside(r.polygon, x, y)))?.[0] ?? null;
+    },
+    stopAt(id, x, y) {   // that flat's stop nearest the point, in the room it falls in if that room has one
+      const r = levels?.levels[shown()]?.flats[id]?.rooms.find((q) => inside(q.polygon, x, y)), d = (s) => Math.hypot(s.pos[0] - x, s.pos[1] - y);
+      const near = (l) => l.reduce((a, s) => (!a || d(s) < d(a) ? s : a), null), list = ui.flatStops(id);
+      return near(list.filter((s) => r && s.plan === r.id)) ?? near(list);
+    },
     levelKey() { ui.openIt($('rooms')); document.querySelector('#levelSwitch [aria-checked="true"]')?.focus(); },
     escape() { if (!travel.asking) return false; travel.press('cancel'); return true; },
     address: () => (journal ? journal.address() : history.replaceState(history.state, '', ui.url())),

@@ -347,23 +347,28 @@ function onFrame() {
   mapAt = now;
   const at = `translate(${V.pose.x.toFixed(2)} ${((places?.flip ?? 5.4) - V.pose.y).toFixed(2)}) rotate(${(-V.pose.yaw).toFixed(1)})`;
   for (const me of all('svg.plan .me')) me.setAttribute('transform', at);
+  for (const b of all('.planbox b[data-x]')) b.classList.toggle('near', Math.hypot(b.dataset.x - V.pose.x, b.dataset.y - V.pose.y) < 1.2);
 }
 
-function mapPoint(e) {  // the plan room and point under the mouse
+function mapPoint(e) {  // the plan room and point under the mouse. Another flat on the plan (its rooms or its number): its nearest stop (Aubin, 2 Dec)
   const { room, floor } = e.target.dataset ?? {}, id = room ?? floor, top = places?.flip ?? 5.4;
+  const svg = places ? $('mapplan')?.querySelector('svg') : id && e.target.ownerSVGElement;   // by the point, not the element: numbers let clicks through
+  if (!svg?.getScreenCTM) return null;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), x = p.x, y = top - p.y;
+  const other = places?.flatAt(x, y);
+  if (other && other !== shownFlat) { const stop = places.stopAt(other, x, y); return stop ? { id: other, stop, flat: other } : null; }
   if (!id) return null;
-  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.target.ownerSVGElement.getScreenCTM().inverse());
-  const stop = floor ? places.mapStop(floor, p.x, top - p.y) : stopFor(id, p.x, top - p.y);
+  const stop = floor ? places.mapStop(floor, x, y) : stopFor(id, x, y);
   return stop ? { id, stop } : null;
 }
 $('map').addEventListener('pointermove', (e) => {
   const hit = mapPoint(e);
   for (const el of all('#map .r')) el.classList.toggle('hot', !!hit && (el.dataset.room ?? el.dataset.floor) === hit.id);
   $('maptip').classList.toggle('on', !!hit);
-  if (hit) $('maptip').textContent = extraOf()[hit.id] ? t(`room.${hit.id}`) : stopName(hit.stop);
+  if (hit) $('maptip').textContent = hit.flat ? t('place.flat.only', { flat: hit.flat }) : extraOf()[hit.id] ? t(`room.${hit.id}`) : stopName(hit.stop);
 });
 $('map').addEventListener('pointerleave', () => { $('maptip').classList.remove('on'); for (const el of all('#map .hot')) el.classList.remove('hot'); });
-$('map').addEventListener('click', (e) => { const hit = mapPoint(e); if (hit && avail(hit.stop)) jump(hit.stop, true); });
+$('map').addEventListener('click', (e) => { const hit = mapPoint(e); if (hit && (hit.flat || avail(hit.stop))) jump(hit.stop, !hit.flat); });
 $('map').addEventListener('keydown', (e) => { if (e.target.closest?.('.levels')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(rooms); } });
 
 // The flats row of the places sheet (UI-SPEC-BUILDING 3.2): two or more flats, in this order. places-ui.js handles a tap.

@@ -38,10 +38,21 @@ export function planSvg(levels, level, { here = false, flat = null, floor = null
     + '<g class="me"><path class="cone" d="M0 0L2.165 -1.25A2.5 2.5 0 0 1 2.165 1.25Z"/><circle r="0.27"/></g></svg>';
 }
 // Where each flat's number goes, as a part of the plan's width and height (its size on screen never changes, so it isn't in the drawing).
-export function flatLabels(levels, level) {
+export function flatLabels(levels, level) {   // in the middle of the flat's living room, where it reads best (Aubin, 2 Dec)
   const [x0, y0, w, h] = levels.view;
   return Object.entries(levels.levels[level].flats).map(([id, f]) => {
-    const pts = f.outline.length ? f.outline : f.rooms.flatMap((r) => r.polygon), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), mid = (a) => (Math.min(...a) + Math.max(...a)) / 2;
-    return { id, left: (mid(xs) - x0) / w, top: 1 - (mid(ys) - y0) / h };
+    const room = f.rooms.find((r) => r.id === 'sala_comedor_cocina') ?? f.rooms[0], [x, y] = centre(room?.polygon ?? f.outline);
+    return { id, x, y, left: (x - x0) / w, top: 1 - (y - y0) / h };
   });
+}
+export function inside(p, x, y) {
+  let hit = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) hit = !hit;
+  return hit;
+}
+export function centre(p) {   // the polygon's centroid, or the middle of its box when that falls outside (an L-shaped room)
+  let a = 0, cx = 0, cy = 0;
+  p.forEach(([x0, y0], i) => { const [x1, y1] = p[(i + 1) % p.length], k = x0 * y1 - x1 * y0; a += k; cx += (x0 + x1) * k; cy += (y0 + y1) * k; });
+  const mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2, c = a ? [cx / (3 * a), cy / (3 * a)] : [mid(0), mid(1)];
+  return inside(p, ...c) ? c : [mid(0), mid(1)];
 }

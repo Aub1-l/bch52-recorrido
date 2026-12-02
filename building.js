@@ -305,6 +305,7 @@ export const lifts = () => [...areas.values()].flatMap((a) => a.data.lift ?? [])
 
 // --- moving ---------------------------------------------------------------------------------
 export const pace = (d, dt) => slower(d, dt, k);
+export const quick = (p = v.pose) => (net.floors.get(p.floor)?.area === 'parking' ? 2 : 1);   // the car park: every movement twice as fast (Aubin, 2 Dec)
 export function step(body, dx, dy, now) {
   if (!waits(net, body.floor, [body.x, body.y], [body.x + dx, body.y + dy])) F.step(net, body, dx, dy, now);
 }
@@ -346,7 +347,7 @@ export function frame(dt, now, want, tapped) {
   if (v.walls.length) { net.shut.delete(HOME); for (const r of home.splice(0)) r(true); }
   for (const f of flats.values()) if (f.walls.length && net.shut.has(f.id)) { net.shut.delete(f.id); standIns(); }
   if (auto) {
-    const state = stepWalk(net, auto.walk, p, dt, now, (a, b) => waits(net, p.floor, a, b));
+    const state = stepWalk(net, auto.walk, p, dt * quick(p), now, (a, b) => waits(net, p.floor, a, b));
     if (state === 'done' || state === 'blocked') stop();
   }
   k = settle(gait, F.climbing(net, p) ? 1 : 0, now);

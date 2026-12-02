@@ -299,6 +299,7 @@ svg.plan.away .me { display: none; }
 @keyframes plan-in { from { opacity: 0; transform: translateY(8px); } }
 .building #map { width: 376px; height: 200px; display: flex; gap: 12px; }
 .building #map.off { display: none; }
+.building #maptip { bottom: calc(var(--gutter) + var(--sb) + 208px); }  /* above the 200 px building mini-map, clear of the level picker (Jarvis, 2 Dec) */
 #mapplan { flex: 1; align-self: center; border-radius: 4px; }
 .building #roomsPlan { aspect-ratio: auto; }
 .building.portrait #chip { padding: 7.5px 14px; }
