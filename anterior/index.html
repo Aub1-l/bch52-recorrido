@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bahía de Chachalacas 52, recorrido virtual</title>
+<link rel="icon" href="data:,">
+<link rel="modulepreload" href="viewer.js">
+<link rel="modulepreload" href="vendor/three-0.187.0/three.min.js">
+<script>
+// Layout mode (UI-SPEC 3.1), set before the first paint and on every resize.
+function layoutMode() {
+  var w = innerWidth, h = innerHeight, c = document.documentElement.classList;
+  c.remove('portrait', 'wide', 'compact');
+  c.add(w < 900 && h >= w ? 'portrait' : w >= 1100 && h >= 560 ? 'wide' : 'compact');
+}
+layoutMode(); addEventListener('resize', layoutMode); addEventListener('orientationchange', layoutMode);
+</script>
+<style>
+/* Critical CSS: the first screen paints from this alone (UI-SPEC 3.5, state 1). The rest is ui.css. */
+:root {
+  --basalt: #1C1B19; --panel: rgba(28,27,25,0.88); --hairline: rgba(243,241,236,0.18); --plaster: #F3F1EC;
+  --travertine: #CFC6B8; --hover: rgba(243,241,236,0.10); --selected: rgba(243,241,236,0.16); --paper: #F3F1EC;
+  --ink-2: #5E5850; --rule: #D9D3C9; --scrim: rgba(28,27,25,0.50);
+  --shadow: 0 1px 2px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.18);
+  --gutter: 16px; --in: 240ms cubic-bezier(0.2, 0, 0, 1); --out: 180ms cubic-bezier(0.4, 0, 1, 1);
+  --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
+}
+.wide { --gutter: 24px; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--basalt); color: var(--plaster);
+  font: 400 15px/22px "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#first { position: fixed; inset: 0; z-index: 30; height: 100dvh; background: var(--basalt); transition: opacity 600ms linear; }
+#first.gone { opacity: 0; pointer-events: none; }
+#first.gone .first-text, #first.gone .first-top, #first.gone .company { opacity: 0; transition: opacity 240ms linear; }
+#poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms linear; }
+#poster img.in { opacity: 1; }
+#first .shade { position: absolute; inset: 0; background:
+  linear-gradient(to bottom, rgba(28,27,25,0.5), rgba(28,27,25,0) 120px),
+  linear-gradient(to top, rgba(28,27,25,0.85) 0%, rgba(28,27,25,0.55) 35%, rgba(28,27,25,0) 65%); }
+.first-top { position: absolute; top: calc(var(--gutter) + var(--st)); left: calc(var(--gutter) + var(--sl)); right: calc(var(--gutter) + var(--sr)); display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.company { font-size: 14px; line-height: 20px; opacity: 0.8; }
+.wide .first-top .company, .company.corner { display: none; }
+.wide .first-top { justify-content: flex-end; }
+.wide .company.corner { display: block; position: absolute; right: 48px; bottom: 64px; }
+.first-text { position: absolute; left: calc(var(--gutter) + var(--sl)); right: calc(var(--gutter) + var(--sr)); bottom: calc(var(--gutter) + var(--sb)); }
+.wide .first-text { left: 48px; bottom: 48px; right: auto; max-width: 680px; }
+.first-text h1 { text-wrap: balance; margin: 0 0 8px; font-weight: 500; font-size: 34px; line-height: 38px; letter-spacing: -0.01em; }
+.first-text h2 { margin: 0 0 8px; font-weight: 500; font-size: 20px; line-height: 26px; }
+.first-text p { margin: 0; font-size: 16px; line-height: 24px; }
+.first-text h2 + p { font-size: 15px; line-height: 22px; }
+.wide .first-text h1 { font-size: 52px; line-height: 56px; margin-bottom: 12px; }
+.wide .first-text h1 + p { font-size: 18px; line-height: 26px; max-width: 34em; }
+.cta { position: relative; overflow: hidden; display: block; width: 100%; height: 52px; margin-top: 24px; padding: 0 28px; border-radius: 26px;
+  background: var(--plaster); color: var(--basalt); font-size: 15px; font-weight: 600; transition: background 120ms linear; }
+.compact .cta { width: auto; height: 48px; }
+.wide .cta { width: auto; margin-top: 32px; }
+.cta[aria-disabled="true"] { background: rgba(243,241,236,0.2); color: var(--travertine); cursor: default; }
+.cta i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: rgba(28,27,25,0.4); transition: width 200ms linear; }
+.cta[aria-disabled="true"] i { background: rgba(243,241,236,0.5); }
+#slow { margin-top: 12px; font-size: 14px; line-height: 20px; }
+.lang { display: flex; width: 88px; height: 44px; padding: 4px; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow); flex: none; }
+.lang button { flex: 1; border-radius: 18px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.lang button[aria-checked="true"] { background: var(--plaster); color: var(--basalt); }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="old" aria-hidden="true"></canvas>
+<div id="labels"></div>
+<div id="joy" hidden aria-hidden="true"><i></i></div>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="first">
+  <picture id="poster"><source media="(orientation: portrait)" srcset="poster-tall.jpg"><img src="poster-wide.jpg" alt=""></picture>
+  <div class="shade"></div>
+  <div class="first-top">
+    <span class="company">LMB Capital</span>
+    <div class="lang" role="radiogroup" data-aria="lang.label" aria-label="Idioma">
+      <button role="radio" data-lang="es" aria-checked="true" aria-label="Español">ES</button>
+      <button role="radio" data-lang="en" aria-checked="false" aria-label="English">EN</button>
+    </div>
+  </div>
+  <div class="first-text" id="intro">
+    <h1>Bahía de Chachalacas&nbsp;52</h1>
+    <p data-t="start.line">Recorre un departamento de dos recámaras en Verónica Anzures, Ciudad de México.</p>
+    <button class="cta" id="start" aria-disabled="true"><span id="startText">Preparando el recorrido</span><i></i></button>
+    <p id="slow" hidden></p>
+  </div>
+  <div class="first-text" id="failure" role="alert" hidden>
+    <h2></h2>
+    <p></p>
+    <button class="cta" id="retry" data-t="error.load.retry">Reintentar</button>
+  </div>
+  <span class="company corner">LMB Capital</span>
+</div>
+<link rel="stylesheet" href="ui.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-finishes" viewBox="0 0 24 24"><rect x="3.75" y="3.75" width="10.5" height="10.5"/><rect x="9.75" y="9.75" width="10.5" height="10.5" fill="currentColor" fill-opacity="0.35"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M9.75 9.75a2.25 2.25 0 1 1 3.15 2.06c-.55.25-.9.8-.9 1.4v.79"/><rect x="11.25" y="16" width="1.5" height="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reset-view" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.25"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.5v6"/><rect x="11.25" y="15.5" width="1.5" height="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4.75 9.25v-4.5h4.5M14.75 4.75h4.5v4.5M19.25 14.75v4.5h-4.5M9.25 19.25h-4.5v-4.5"/></symbol>
+  <symbol id="d-look" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/><path d="M11 16H3.5M6.5 13l-3 3 3 3M21 16h7.5M25.500 13l3 3-3 3"/></symbol>
+  <symbol id="d-look-alt" viewBox="0 0 32 32"><circle cx="16" cy="19" r="3" fill="currentColor" stroke="none"/><path d="M6 17a10 10 0 0 1 20 0M22.500 14.500l3.500 2.500 2.500-3.500"/></symbol>
+  <symbol id="d-walk-alt" viewBox="0 0 32 32"><circle cx="16" cy="20" r="10"/><circle cx="16" cy="16" r="4" fill="currentColor" stroke="none"/><path d="M16 8V2.500M13 5.500l3-3 3 3"/></symbol>
+  <symbol id="d-walk" viewBox="0 0 32 32"><ellipse cx="16" cy="19" rx="12" ry="5"/></symbol>
+  <symbol id="d-jump" viewBox="0 0 32 32"><ellipse cx="16" cy="23" rx="10" ry="4"/><rect x="7" y="5" width="18" height="9" rx="4.5" fill="currentColor" fill-opacity="0.35"/></symbol>
+</svg>
+
+<div id="ui" hidden>
+  <div id="top">
+    <span id="name" class="pill">Bahía de Chachalacas 52</span>
+    <button id="price" class="pill"><small data-t="price.label"></small><b><span id="total"></span><svg class="ic s16"><use href="#i-chevron-down"/></svg></b></button>
+    <span class="grow"></span>
+    <button id="chip" class="pill" data-aria="map.open"></button>
+    <div class="lang" role="radiogroup" data-aria="lang.label">
+      <button role="radio" data-lang="es" aria-label="Español">ES</button>
+      <button role="radio" data-lang="en" aria-label="English">EN</button>
+    </div>
+    <button id="helpb" class="pill round" data-aria="help.title"><svg class="ic"><use href="#i-help"/></svg></button>
+  </div>
+  <div id="tip" class="pill small" data-t="rotate.tip"></div>
+  <div id="map" class="panel" tabindex="0" role="button"></div>
+  <div id="maptip" class="pill small" aria-hidden="true"></div>
+  <div id="bar">
+    <div id="stepper">
+      <button id="prev" class="round"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+      <button id="room"><span id="roomName"></span><small id="roomCount"></small></button>
+      <button id="next" class="round"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+    </div>
+    <i class="divider"></i>
+    <button id="finb"><svg class="ic"><use href="#i-finishes"/></svg><span data-t="finishes.button"></span></button>
+  </div>
+  <button id="reset" class="pill round" data-aria="reset" data-title="reset"><svg class="ic"><use href="#i-reset-view"/></svg></button>
+  <div id="nudge" class="pill small" aria-hidden="true"><i></i><span></span></div>
+</div>
+<div id="delta" class="pill small" aria-hidden="true"></div>
+<div id="toast" class="pill" role="status" aria-live="polite"><span data-t="toast.reset"></span><button class="link" id="undo" data-t="toast.undo"></button></div>
+
+<section id="rooms" class="sheet left" aria-labelledby="roomsTitle" hidden>
+  <header><h2 id="roomsTitle" data-t="rooms.title"></h2><button class="round x" data-close data-aria="close"><svg class="ic"><use href="#i-close"/></svg></button></header>
+  <div class="scroll"><div id="roomsPlan" aria-hidden="true"></div><div id="roomsList"></div></div>
+</section>
+
+<section id="finishes" class="sheet right" aria-labelledby="finTitle" hidden>
+  <i class="grab" aria-hidden="true"></i>
+  <header><h2 id="finTitle" data-t="finishes.title"></h2><button class="round x" data-close data-aria="close"><svg class="ic"><use href="#i-close"/></svg></button></header>
+  <div class="scroll">
+    <div class="lang" id="furn" role="radiogroup" data-aria="furnish.label">
+      <button role="radio" data-furnished="1" data-t="furnish.on"></button>
+      <button role="radio" data-furnished="0" data-t="furnish.off"></button>
+    </div>
+    <p class="failed" id="furnFailed" role="alert" hidden><svg class="ic"><use href="#i-alert"/></svg><span data-t="furnish.failed"></span></p>
+    <p class="note" data-t="finishes.note"></p><div id="groups"></div>
+  </div>
+</section>
+
+<div id="scrim" hidden></div>
+
+<section id="help" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <header><h2 id="helpTitle" data-t="help.title"></h2><button class="round x" data-close data-aria="close"><svg class="ic"><use href="#i-close"/></svg></button></header>
+  <div class="scroll">
+    <div class="rows" data-rows></div>
+    <div id="helpKeys"></div>
+    <div id="altRow">
+      <button id="alt" role="switch" aria-checked="false"><span><span data-t="help.alt"></span><small data-t="help.alt.desc"></small></span><i></i></button>
+    </div>
+    <div id="helpLang"><span data-t="lang.label"></span>
+      <div class="lang" role="radiogroup" data-aria="lang.label">
+        <button role="radio" data-lang="es" aria-label="Español">ES</button>
+        <button role="radio" data-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+    <button class="link row" id="toEntrance" data-t="help.entrance"></button>
+    <button class="link row" id="showGuide" data-t="help.guide"></button>
+    <button class="link row" id="fullscreen"><svg class="ic"><use href="#i-fullscreen"/></svg><span data-t="help.fullscreen"></span></button>
+  </div>
+</section>
+
+<section id="spec" class="modal paper" role="dialog" aria-modal="true" aria-labelledby="specTitle" hidden>
+  <button class="round x" data-close data-aria="close"><svg class="ic"><use href="#i-close"/></svg></button>
+  <div class="scroll">
+    <h2 id="specTitle" data-t="spec.title"></h2>
+    <p class="unit" data-t="spec.unit"></p>
+    <p class="summary" data-t="spec.summary"></p>
+    <div id="specRows"></div>
+    <p class="fine"><span data-t="spec.fine1"></span> <span data-t="spec.fine2"></span></p>
+    <p class="by">LMB Capital</p>
+    <div class="actions"><button class="primary" data-close data-t="spec.close"></button><button class="link" id="specReset" data-t="spec.reset"></button><div id="undoRow"><span data-t="toast.reset"></span><button class="link" id="undo2" data-t="toast.undo"></button></div></div>
+  </div>
+</section>
+
+<section id="hint" class="card" aria-labelledby="hintTitle" hidden>
+  <h2 id="hintTitle" data-t="hint.title"></h2>
+  <div class="rows" data-rows></div>
+  <p class="note" data-t="hint.order"></p>
+  <button class="primary" id="hintOk" data-t="hint.ok"></button>
+  <button class="link" id="hintAlt"></button>
+</section>
+
+<div id="lost" class="card" role="alert" hidden><p data-t="error.lost"></p><button class="primary" id="reload" data-t="error.lost.button"></button></div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script type="module" src="ui.js"></script>
+<div aria-hidden="true" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(20,20,20,.72);color:#fff;font:600 12px/1.4 system-ui,-apple-system,sans-serif;padding:5px 12px;border-radius:14px;pointer-events:none;white-space:nowrap">Versión anterior · 30 nov 2026</div>
+</body>
+</html>

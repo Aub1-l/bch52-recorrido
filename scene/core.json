@@ -1,0 +1,948 @@
+{
+ "area": "core",
+ "flats": {
+  "201": {
+   "z": 4.59,
+   "level": "1"
+  }
+ },
+ "floors": [
+  {
+   "id": "parking_hall",
+   "space": "comun",
+   "level": "e",
+   "room": "vestibulo",
+   "z": -1.27,
+   "polygon": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     6.081
+    ],
+    [
+     16.173,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "pb_hall",
+   "space": "comun",
+   "level": "pb",
+   "room": "vestibulo",
+   "z": 1.59,
+   "polygon": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     6.081
+    ],
+    [
+     16.173,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hall_1",
+   "space": "comun",
+   "level": "1",
+   "room": "vestibulo",
+   "z": 4.59,
+   "polygon": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     6.081
+    ],
+    [
+     16.173,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hall_2",
+   "space": "comun",
+   "level": "2",
+   "room": "vestibulo",
+   "z": 7.59,
+   "polygon": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     6.081
+    ],
+    [
+     16.173,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "entrance",
+   "space": "comun",
+   "between": [
+    "e",
+    "pb"
+   ],
+   "room": "acceso",
+   "z": 0.15,
+   "polygon": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     20.476,
+     4.281
+    ],
+    [
+     20.476,
+     6.081
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f0",
+   "space": "comun",
+   "between": [
+    "e",
+    "pb"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     17.644,
+     -1.091
+    ],
+    [
+     19.144,
+     -0.018
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f1",
+   "space": "comun",
+   "between": [
+    "e",
+    "pb"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     19.444,
+     0.339
+    ],
+    [
+     17.944,
+     1.412
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f2_low",
+   "space": "comun",
+   "between": [
+    "pb",
+    "1"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     17.644,
+     1.767
+    ],
+    [
+     19.144,
+     2.826
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f2_high",
+   "space": "comun",
+   "between": [
+    "pb",
+    "1"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     19.444,
+     3.355
+    ],
+    [
+     17.944,
+     4.414
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hl1_low",
+   "space": "comun",
+   "between": [
+    "pb",
+    "1"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "z": 3.002,
+   "polygon": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     20.296,
+     4.281
+    ],
+    [
+     20.296,
+     5.181
+    ],
+    [
+     19.419,
+     5.181
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hl1_high",
+   "space": "comun",
+   "between": [
+    "pb",
+    "1"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "z": 3.179,
+   "polygon": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     20.296,
+     5.181
+    ],
+    [
+     20.296,
+     6.081
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f3_low",
+   "space": "comun",
+   "between": [
+    "1",
+    "2"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     17.644,
+     4.767
+    ],
+    [
+     19.144,
+     5.824
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "f3_high",
+   "space": "comun",
+   "between": [
+    "1",
+    "2"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "slope": [
+    [
+     19.444,
+     6.353
+    ],
+    [
+     17.944,
+     7.411
+    ]
+   ],
+   "along": "x",
+   "polygon": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hl2_low",
+   "space": "comun",
+   "between": [
+    "1",
+    "2"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "z": 6.001,
+   "polygon": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     20.296,
+     4.281
+    ],
+    [
+     20.296,
+     5.181
+    ],
+    [
+     19.419,
+     5.181
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  },
+  {
+   "id": "hl2_high",
+   "space": "comun",
+   "between": [
+    "1",
+    "2"
+   ],
+   "room": "escalera",
+   "kind": "stairs",
+   "z": 6.178,
+   "polygon": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     20.296,
+     5.181
+    ],
+    [
+     20.296,
+     6.081
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ],
+   "blocked": [],
+   "barriers": []
+  }
+ ],
+ "links": [
+  {
+   "floors": [
+    "parking_hall",
+    "f0"
+   ],
+   "edge": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f0",
+    "entrance"
+   ],
+   "edge": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "entrance",
+    "f1"
+   ],
+   "edge": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f1",
+    "pb_hall"
+   ],
+   "edge": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "pb_hall",
+    "f2_low"
+   ],
+   "edge": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f2_low",
+    "hl1_low"
+   ],
+   "edge": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hl1_low",
+    "hl1_high"
+   ],
+   "edge": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     20.296,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hl1_high",
+    "f2_high"
+   ],
+   "edge": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f2_high",
+    "hall_1"
+   ],
+   "edge": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hall_1",
+    "f3_low"
+   ],
+   "edge": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f3_low",
+    "hl2_low"
+   ],
+   "edge": [
+    [
+     19.419,
+     4.281
+    ],
+    [
+     19.419,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hl2_low",
+    "hl2_high"
+   ],
+   "edge": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     20.296,
+     5.181
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hl2_high",
+    "f3_high"
+   ],
+   "edge": [
+    [
+     19.419,
+     5.181
+    ],
+    [
+     19.419,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "f3_high",
+    "hall_2"
+   ],
+   "edge": [
+    [
+     17.669,
+     5.181
+    ],
+    [
+     17.669,
+     6.081
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "parking_hall",
+    "parking"
+   ],
+   "edge": [
+    [
+     16.173,
+     4.205
+    ],
+    [
+     17.183,
+     4.205
+    ]
+   ]
+  },
+  {
+   "floors": [
+    "hall_1",
+    "201"
+   ],
+   "edge": [
+    [
+     16.198,
+     4.206
+    ],
+    [
+     17.129,
+     4.206
+    ]
+   ],
+   "door": "201"
+  }
+ ],
+ "doors": [
+  {
+   "id": "201",
+   "hinge": [
+    17.1292,
+    4.1592
+   ],
+   "leaf": 0.932,
+   "shut": [
+    16.1981,
+    4.2069
+   ],
+   "open": [
+    17.1181,
+    3.2269
+   ],
+   "objects": [
+    "sala_comedor_cocina_door_D1_leaf",
+    "sala_comedor_cocina_door_D1_handle"
+   ],
+   "hide": [
+    "sala_comedor_cocina_door_D1_back"
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "floor": "hall_2",
+   "line": [
+    [
+     17.669,
+     4.281
+    ],
+    [
+     17.669,
+     5.181
+    ]
+   ],
+   "message": "edge.roof"
+  },
+  {
+   "floor": "entrance",
+   "line": [
+    [
+     20.476,
+     4.281
+    ],
+    [
+     20.476,
+     6.081
+    ]
+   ],
+   "message": "edge.street"
+  },
+  {
+   "floor": "pb_hall",
+   "line": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.173,
+     4.281
+    ]
+   ],
+   "message": "edge.flat"
+  },
+  {
+   "floor": "hall_1",
+   "line": [
+    [
+     16.173,
+     6.081
+    ],
+    [
+     17.173,
+     6.081
+    ]
+   ],
+   "message": "edge.flat"
+  },
+  {
+   "floor": "hall_2",
+   "line": [
+    [
+     16.173,
+     4.281
+    ],
+    [
+     17.173,
+     4.281
+    ]
+   ],
+   "message": "edge.flat"
+  },
+  {
+   "floor": "hall_2",
+   "line": [
+    [
+     16.173,
+     6.081
+    ],
+    [
+     17.173,
+     6.081
+    ]
+   ],
+   "message": "edge.flat"
+  }
+ ],
+ "lift": [
+  {
+   "floor": "parking_hall",
+   "object": "S_parking_hall_lift_door"
+  },
+  {
+   "floor": "pb_hall",
+   "object": "S_pb_hall_lift_door"
+  },
+  {
+   "floor": "hall_1",
+   "object": "S_hall_1_lift_door"
+  },
+  {
+   "floor": "hall_2",
+   "object": "S_hall_2_lift_door"
+  }
+ ],
+ "materials": {
+  "s_chrome": {
+   "color": "#e1e1e1",
+   "metalness": 1.0,
+   "roughness": 0.25
+  },
+  "s_shadow": {
+   "color": "#0d0d0d",
+   "metalness": 0.0,
+   "roughness": 0.9
+  },
+  "s_lift_door": {
+   "color": "#303032",
+   "metalness": 0.8,
+   "roughness": 0.4
+  },
+  "s_light_warm": {
+   "type": "basic",
+   "color": [
+    4.0,
+    2.88,
+    1.68
+   ]
+  },
+  "s_glass": {
+   "color": "#0e1010",
+   "metalness": 0.0,
+   "roughness": 0.05,
+   "opacity": 0.14
+  },
+  "s_frame_black": {
+   "color": "#212121",
+   "metalness": 0.6,
+   "roughness": 0.5
+  },
+  "b_steel_black": {
+   "color": "#181817",
+   "metalness": 0.0,
+   "roughness": 0.42
+  }
+ }
+}

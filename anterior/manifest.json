@@ -1,0 +1,181 @@
+{
+ "note": "What the viewer loads (SCENE-CONTRACT.md). One line per baked room in `rooms`; the five files of a room are found by its id. Run tools/manifest.py after adding or changing files: it fills in every byte count.",
+ "version": 2,
+ "toneMapping": "neutral",
+ "exposure": 2.1435,
+ "materials": {
+  "chrome": {
+   "color": "#dddddd",
+   "metalness": 1,
+   "roughness": 0.12
+  },
+  "brass": {
+   "color": "#c9a45c",
+   "metalness": 1,
+   "roughness": 0.3
+  },
+  "aluminium": {
+   "color": "#cfcfcf",
+   "metalness": 1,
+   "roughness": 0.35
+  },
+  "mirror": {
+   "color": "#ffffff",
+   "metalness": 1,
+   "roughness": 0.02
+  },
+  "steel_brushed": {
+   "color": "#c4c4c4",
+   "metalness": 1,
+   "roughness": 0.36
+  },
+  "steel_sink": {
+   "color": "#d2d2d2",
+   "metalness": 0.85,
+   "roughness": 0.3
+  },
+  "steel_dark": {
+   "color": "#2a2a2c",
+   "metalness": 0.6,
+   "roughness": 0.45
+  },
+  "black_frame": {
+   "color": "#0d0d0d",
+   "metalness": 0,
+   "roughness": 0.4
+  },
+  "black_stone": {
+   "color": "#0b0b0c",
+   "metalness": 0,
+   "roughness": 0.08
+  },
+  "hob_mark": {
+   "color": "#55555a",
+   "metalness": 0,
+   "roughness": 0.3
+  },
+  "floor_strip": {
+   "color": "#6d6d6b",
+   "metalness": 0.4,
+   "roughness": 0.6
+  },
+  "lamp_can": {
+   "color": "#d6d6d4",
+   "metalness": 0,
+   "roughness": 0.5
+  },
+  "glass_laundry": {
+   "color": "#3e4142",
+   "metalness": 0,
+   "roughness": 0.3
+  },
+  "glass_window": {
+   "color": "#0e1010",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.14
+  },
+  "glass_balustrade": {
+   "color": "#10201a",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.16
+  },
+  "glass_shower": {
+   "color": "#101412",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.16
+  },
+  "glass_frosted": {
+   "type": "basic",
+   "color": [
+    0.8,
+    0.83,
+    0.87
+   ]
+  },
+  "glass_edge": {
+   "type": "basic",
+   "color": [
+    0.05,
+    0.13,
+    0.1
+   ]
+  },
+  "led": {
+   "type": "basic",
+   "color": [
+    1.6,
+    1.4,
+    1.05
+   ]
+  },
+  "lamp_lens": {
+   "type": "basic",
+   "color": [
+    1.3,
+    1.2,
+    1.05
+   ]
+  },
+  "lamp_shade": {
+   "type": "basic",
+   "color": [
+    0.42,
+    0.38,
+    0.3
+   ]
+  },
+  "backdrop_street": {
+   "type": "basic",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "map": true,
+   "toneMapped": false
+  },
+  "backdrop_rear": {
+   "type": "basic",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "map": true,
+   "toneMapped": false
+  }
+ },
+ "rooms": [
+  {
+   "id": "sala_comedor_cocina",
+   "bytes": 4690777
+  },
+  {
+   "id": "balcon_calle",
+   "bytes": 899449
+  },
+  {
+   "id": "recamara_1",
+   "bytes": 3101780
+  },
+  {
+   "id": "bano_1",
+   "bytes": 775408
+  },
+  {
+   "id": "recamara_2",
+   "bytes": 2293339
+  },
+  {
+   "id": "bano_2",
+   "bytes": 1191115
+  }
+ ],
+ "shell_bytes": 911294,
+ "finishes_bytes": 88461,
+ "total_bytes": 13951623,
+ "empty_bytes": 1470602
+}

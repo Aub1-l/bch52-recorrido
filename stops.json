@@ -1,0 +1,15 @@
+{
+  "note": "extra = plan rooms that have no stop of their own, with the stop whose room name they are shown under (needs room.<id> in strings.js). Eight stops in tour order (UI-SPEC 4.4). pos = [x, y] in flat.json metres; yaw in degrees, 0 = +x (toward the street), counterclockwise positive (toward +y); pitch in degrees, up positive. plan = the flat.json room polygon the stop stands in (it decides which stop the camera is 'at'). room = the manifest.json room that must be loaded before the stop can be reached. Positions were set on the baked flat (stage B2b); tools/make_plan.py checks them against the plan.",
+  "eye": 1.6,
+  "extra": {"closet_lavado": "cocina"},
+  "stops": [
+    {"id": "entrada", "plan": "sala_comedor_cocina", "room": "sala_comedor_cocina", "pos": [16.3, 3.88], "yaw": -30, "pitch": -5},
+    {"id": "sala", "plan": "sala_comedor_cocina", "room": "sala_comedor_cocina", "pos": [18.95, 2.35], "yaw": 180, "pitch": -5},
+    {"id": "cocina", "plan": "sala_comedor_cocina", "room": "sala_comedor_cocina", "pos": [14.48, 1.3], "yaw": 135, "pitch": -9},
+    {"id": "balcon", "plan": "balcon_calle", "room": "balcon_calle", "pos": [20.3, 3.05], "yaw": -40, "pitch": -4},
+    {"id": "rec1", "plan": "recamara_1", "room": "recamara_1", "pos": [4.3, 2.62], "yaw": 200, "pitch": -7},
+    {"id": "bano1", "plan": "bano_1", "room": "bano_1", "pos": [2.9, 4.25], "yaw": 180, "pitch": -14},
+    {"id": "rec2", "plan": "recamara_2", "room": "recamara_2", "pos": [5.55, 2.72], "yaw": 56, "pitch": -12},
+    {"id": "bano2", "plan": "bano_2", "room": "bano_2", "pos": [8.8, 1.98], "yaw": 22, "pitch": -12}
+  ]
+}

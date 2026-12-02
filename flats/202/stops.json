@@ -1,0 +1,98 @@
+{
+ "flat": "202",
+ "note": "202's own file: the same positions as 302's (stops-302.json, builder B: 201's eight stops reflected as 202 and 302 are, y = 10.515 - y, yaw = -yaw). ASSUMPTION for the gate. The format is explained in 201's stops.json.",
+ "eye": 1.6,
+ "extra": {
+  "closet_lavado": "cocina"
+ },
+ "stops": [
+  {
+   "id": "entrada",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    16.3,
+    6.635
+   ],
+   "yaw": 30,
+   "pitch": -5
+  },
+  {
+   "id": "sala",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    18.95,
+    8.165
+   ],
+   "yaw": 180,
+   "pitch": -5
+  },
+  {
+   "id": "cocina",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    14.48,
+    9.215
+   ],
+   "yaw": -135,
+   "pitch": -9
+  },
+  {
+   "id": "balcon",
+   "plan": "balcon_calle",
+   "room": "balcon_calle",
+   "pos": [
+    20.3,
+    7.465
+   ],
+   "yaw": 40,
+   "pitch": -4
+  },
+  {
+   "id": "rec1",
+   "plan": "recamara_1",
+   "room": "recamara_1",
+   "pos": [
+    4.3,
+    7.895
+   ],
+   "yaw": -200,
+   "pitch": -7
+  },
+  {
+   "id": "bano1",
+   "plan": "bano_1",
+   "room": "bano_1",
+   "pos": [
+    2.9,
+    6.265
+   ],
+   "yaw": 180,
+   "pitch": -14
+  },
+  {
+   "id": "rec2",
+   "plan": "recamara_2",
+   "room": "recamara_2",
+   "pos": [
+    5.55,
+    7.795
+   ],
+   "yaw": -56,
+   "pitch": -12
+  },
+  {
+   "id": "bano2",
+   "plan": "bano_2",
+   "room": "bano_2",
+   "pos": [
+    8.8,
+    8.535
+   ],
+   "yaw": -22,
+   "pitch": -12
+  }
+ ]
+}

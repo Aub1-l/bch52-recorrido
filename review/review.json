@@ -1,0 +1,285 @@
+{
+  "note": "Only for the private review copy (SCENE-CONTRACT.md section 11). It stays in 04-viewer-review/, never in a release: tools/manifest.py --review copies it into the private copy's review/, which the paths below use. The first option of each group is the scene's own finish. No prices here. Run tools/manifest.py --review <this folder> in the private copy after a change. The colours come from make_shades.py.",
+  "title": {
+    "es": "Solo para revisión, colores aproximados",
+    "en": "For review only, approximate colors"
+  },
+  "furnishedOnly": true,
+  "groups": [
+    {
+      "id": "shade_floor",
+      "name": {
+        "es": "Tono del encino",
+        "en": "Oak shade"
+      },
+      "note": {
+        "es": "Todo el encino cambia junto: piso, paneles de muro, cocina, isla, clósets, muebles de lavabo, puertas interiores y mueble de TV.",
+        "en": "All the oak changes together: floor, wall panels, kitchen, island, closets, vanities, interior doors and TV unit."
+      },
+      "stops": [
+        "sala",
+        "entrada",
+        "cocina",
+        "rec1",
+        "bano1",
+        "rec2",
+        "bano2"
+      ],
+      "focus": {
+        "entrada": [
+          17.5,
+          2.2,
+          0
+        ],
+        "sala": [
+          17.5,
+          2.2,
+          0
+        ],
+        "rec1": [
+          2.6,
+          3.2,
+          0
+        ],
+        "rec2": [
+          6.4,
+          3.0,
+          0
+        ]
+      },
+      "kind": "material",
+      "options": [
+        {
+          "id": "today",
+          "base": true,
+          "name": {
+            "es": "Encino actual",
+            "en": "Current oak"
+          },
+          "swatch": "review/shade_floor-today.jpg",
+          "apply": {}
+        },
+        {
+          "id": "light",
+          "name": {
+            "es": "Encino claro",
+            "en": "Light oak"
+          },
+          "swatch": "review/shade_floor-light.jpg",
+          "apply": {
+            "materials": {
+              "oak_floor": {
+                "map": "review/shade_floor-light-map.jpg",
+                "repeat": 1
+              },
+              "oak_panelling": {
+                "map": "review/shade_floor-light-panelling-map.jpg",
+                "repeat": 1
+              },
+              "oak_joinery": {
+                "map": "review/shade_floor-light-joinery-map.jpg",
+                "repeat": 1
+              },
+              "oak_door": {
+                "map": "review/shade_floor-light-joinery-map.jpg",
+                "repeat": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "es": "Encino medio",
+            "en": "Medium oak"
+          },
+          "swatch": "review/shade_floor-medium.jpg",
+          "apply": {
+            "materials": {
+              "oak_floor": {
+                "map": "review/shade_floor-medium-map.jpg",
+                "repeat": 1
+              },
+              "oak_panelling": {
+                "map": "review/shade_floor-medium-panelling-map.jpg",
+                "repeat": 1
+              },
+              "oak_joinery": {
+                "map": "review/shade_floor-medium-joinery-map.jpg",
+                "repeat": 1
+              },
+              "oak_door": {
+                "map": "review/shade_floor-medium-joinery-map.jpg",
+                "repeat": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "dark",
+          "name": {
+            "es": "Encino oscuro",
+            "en": "Dark oak"
+          },
+          "swatch": "review/shade_floor-dark.jpg",
+          "apply": {
+            "materials": {
+              "oak_floor": {
+                "map": "review/shade_floor-dark-map.jpg",
+                "repeat": 1
+              },
+              "oak_panelling": {
+                "map": "review/shade_floor-dark-panelling-map.jpg",
+                "repeat": 1
+              },
+              "oak_joinery": {
+                "map": "review/shade_floor-dark-joinery-map.jpg",
+                "repeat": 1
+              },
+              "oak_door": {
+                "map": "review/shade_floor-dark-joinery-map.jpg",
+                "repeat": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shade_counter",
+      "name": {
+        "es": "Tono de la cubierta",
+        "en": "Countertop shade"
+      },
+      "note": {
+        "es": "La cubierta y el salpicadero cambian juntos.",
+        "en": "The countertop and backsplash change together."
+      },
+      "stops": [
+        "cocina",
+        "sala"
+      ],
+      "focus": [
+        13.5,
+        2.7,
+        0.92
+      ],
+      "kind": "material",
+      "options": [
+        {
+          "id": "today",
+          "base": true,
+          "name": {
+            "es": "Negro",
+            "en": "Black"
+          },
+          "swatch": "review/shade_counter-today.jpg",
+          "apply": {}
+        },
+        {
+          "id": "soft",
+          "name": {
+            "es": "Negro suave",
+            "en": "Soft black"
+          },
+          "swatch": "review/shade_counter-soft.jpg",
+          "apply": {
+            "materials": {
+              "counter_stone": {
+                "color": "#272728"
+              }
+            }
+          }
+        },
+        {
+          "id": "grayish",
+          "name": {
+            "es": "Negro grisáceo",
+            "en": "Grayish black"
+          },
+          "swatch": "review/shade_counter-grayish.jpg",
+          "apply": {
+            "materials": {
+              "counter_stone": {
+                "color": "#353638"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shade_steel",
+      "name": {
+        "es": "Color del acero",
+        "en": "Steel color"
+      },
+      "note": {
+        "es": "Todas las columnas cambian juntas. Sus luces no cambian.",
+        "en": "All the columns change together. Their lights stay the same."
+      },
+      "stops": [
+        "sala",
+        "entrada",
+        "cocina",
+        "rec1",
+        "balcon"
+      ],
+      "focus": {
+        "sala": [
+          15.95,
+          0.67,
+          1.3
+        ],
+        "entrada": [
+          15.95,
+          0.67,
+          1.3
+        ],
+        "cocina": [
+          15.95,
+          0.67,
+          1.3
+        ],
+        "rec1": [
+          1.29,
+          0.95,
+          1.3
+        ],
+        "balcon": [
+          20.37,
+          0.59,
+          1.3
+        ]
+      },
+      "kind": "material",
+      "options": [
+        {
+          "id": "black",
+          "base": true,
+          "name": {
+            "es": "Negro",
+            "en": "Black"
+          },
+          "swatch": "review/shade_steel-black.jpg",
+          "apply": {}
+        },
+        {
+          "id": "white",
+          "name": {
+            "es": "Blanco",
+            "en": "White"
+          },
+          "swatch": "review/shade_steel-white.jpg",
+          "apply": {
+            "materials": {
+              "column_steel": {
+                "color": "#e8e6e1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

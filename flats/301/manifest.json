@@ -1,0 +1,340 @@
+{
+ "note": "What the viewer loads (SCENE-CONTRACT.md). One line per baked room in `rooms`; the five files of a room are found by its id. Run tools/manifest.py after adding or changing files: it fills in every byte count.",
+ "version": 2,
+ "toneMapping": "neutral",
+ "exposure": 2.1435,
+ "materials": {
+  "chrome": {
+   "color": "#dddddd",
+   "metalness": 1,
+   "roughness": 0.12
+  },
+  "brass": {
+   "color": "#c9a45c",
+   "metalness": 1,
+   "roughness": 0.3
+  },
+  "aluminium": {
+   "color": "#cfcfcf",
+   "metalness": 1,
+   "roughness": 0.35
+  },
+  "mirror": {
+   "color": "#ffffff",
+   "metalness": 1,
+   "roughness": 0.02
+  },
+  "steel_brushed": {
+   "color": "#c4c4c4",
+   "metalness": 1,
+   "roughness": 0.36
+  },
+  "steel_sink": {
+   "color": "#d2d2d2",
+   "metalness": 0.85,
+   "roughness": 0.3
+  },
+  "steel_dark": {
+   "color": "#2a2a2c",
+   "metalness": 0.6,
+   "roughness": 0.45
+  },
+  "black_frame": {
+   "color": "#0d0d0d",
+   "metalness": 0,
+   "roughness": 0.4
+  },
+  "fitting_black": {
+   "color": "#0f0f0f",
+   "metalness": 0,
+   "roughness": 0.5
+  },
+  "black_stone": {
+   "color": "#0b0b0c",
+   "metalness": 0,
+   "roughness": 0.08
+  },
+  "hob_mark": {
+   "color": "#55555a",
+   "metalness": 0,
+   "roughness": 0.3
+  },
+  "floor_strip": {
+   "color": "#6d6d6b",
+   "metalness": 0.4,
+   "roughness": 0.6
+  },
+  "lamp_can": {
+   "color": "#d6d6d4",
+   "metalness": 0,
+   "roughness": 0.5
+  },
+  "glass_laundry": {
+   "color": "#3e4142",
+   "metalness": 0,
+   "roughness": 0.3
+  },
+  "glass_neighbour": {
+   "color": "#0b0d0d",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.35
+  },
+  "glass_window": {
+   "color": "#0e1010",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.14
+  },
+  "glass_balustrade": {
+   "color": "#10201a",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.16
+  },
+  "glass_shower": {
+   "color": "#101412",
+   "metalness": 0,
+   "roughness": 0.03,
+   "opacity": 0.16
+  },
+  "glass_frosted": {
+   "type": "basic",
+   "color": [
+    0.8,
+    0.83,
+    0.87
+   ]
+  },
+  "glass_edge": {
+   "type": "basic",
+   "color": [
+    0.05,
+    0.13,
+    0.1
+   ]
+  },
+  "rail_edge": {
+   "type": "basic",
+   "color": [
+    0.15,
+    0.2,
+    0.18
+   ]
+  },
+  "column_led": {
+   "type": "basic",
+   "color": [
+    2.0,
+    1.4,
+    0.45
+   ]
+  },
+  "led": {
+   "type": "basic",
+   "color": [
+    1.6,
+    1.4,
+    1.05
+   ]
+  },
+  "lamp_lens": {
+   "type": "basic",
+   "color": [
+    1.3,
+    1.2,
+    1.05
+   ]
+  },
+  "lamp_shade": {
+   "type": "basic",
+   "color": [
+    0.42,
+    0.38,
+    0.3
+   ]
+  },
+  "backdrop_street": {
+   "type": "basic",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "map": true,
+   "toneMapped": false
+  },
+  "backdrop_rear": {
+   "type": "basic",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "map": true,
+   "toneMapped": false
+  },
+  "backdrop_wall": {
+   "type": "basic",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "map": true,
+   "toneMapped": false
+  }
+ },
+ "rooms": [
+  {
+   "id": "sala_comedor_cocina",
+   "bytes": 5147944
+  },
+  {
+   "id": "balcon_calle",
+   "bytes": 1926126
+  },
+  {
+   "id": "recamara_1",
+   "bytes": 3870957
+  },
+  {
+   "id": "bano_1",
+   "bytes": 1452081
+  },
+  {
+   "id": "recamara_2",
+   "bytes": 3083493
+  },
+  {
+   "id": "bano_2",
+   "bytes": 2210226
+  }
+ ],
+ "shell_bytes": 938464,
+ "finishes_bytes": 217553,
+ "total_bytes": 19282561,
+ "empty_bytes": 0,
+ "photos": {
+  "301-balcon-empty-marble_beige": "6a4614d46dfc0d2a",
+  "301-balcon-empty-marble_white": "df832daf8515a0de",
+  "301-balcon-empty-microcement": "3932513d040e18cd",
+  "301-balcon-empty-travertine": "f185a2f74a364412",
+  "301-balcon-furnished": "307a249bb129e6d2",
+  "301-bano1-empty-marble_beige": "db86463c225d5f4a",
+  "301-bano1-empty-marble_white": "5de1689d2fa30c03",
+  "301-bano1-empty-microcement": "624c4366f655911d",
+  "301-bano1-empty-travertine": "b0319cfadbf7722e",
+  "301-bano1-furnished-marble_beige": "c9f93f5c79d779da",
+  "301-bano1-furnished-marble_white": "565e9dcfc55582d8",
+  "301-bano1-furnished-microcement": "ae4398ffee89e804",
+  "301-bano1-furnished-travertine": "2dafb0adf1afad21",
+  "301-bano2-empty-marble_beige": "758e9ad06ad2770c",
+  "301-bano2-empty-marble_white": "f8accee3320ae8f2",
+  "301-bano2-empty-microcement": "ba1f73fa8e6d46c4",
+  "301-bano2-empty-travertine": "c676886ca0972d2f",
+  "301-bano2-furnished-marble_beige": "e666cb2678f5a37c",
+  "301-bano2-furnished-marble_white": "319baf0b026c2145",
+  "301-bano2-furnished-microcement": "381615a49edafacf",
+  "301-bano2-furnished-travertine": "1b5a5c74912d94e0",
+  "301-cocina-empty-marble_beige": "f03509aae177dc4b",
+  "301-cocina-empty-marble_white": "d95d64c7b207a852",
+  "301-cocina-empty-microcement": "6e7c52f2b0297181",
+  "301-cocina-empty-travertine": "9c06bbe17641c1b7",
+  "301-cocina-furnished-marble_beige": "3ba9a5b1b93d9db5",
+  "301-cocina-furnished-marble_white": "c40ac37a4c75bbf2",
+  "301-cocina-furnished-microcement": "7f4218935e67e506",
+  "301-cocina-furnished-travertine": "f6628f626ce2695b",
+  "301-entrada-empty-marble_beige": "17ec5bfe15dbc042",
+  "301-entrada-empty-marble_white": "5d62346823da7449",
+  "301-entrada-empty-microcement": "cff3708f4c786243",
+  "301-entrada-empty-travertine": "4c1f4ac9ce03a2b1",
+  "301-entrada-furnished-marble_beige": "9eb0d9f40044aa4f",
+  "301-entrada-furnished-marble_white": "7891ee279284ff05",
+  "301-entrada-furnished-microcement": "d8b1097214fde130",
+  "301-entrada-furnished-travertine": "d54bb68d1e299c32",
+  "301-rec1-empty-marble_beige": "228f2027b4e0860f",
+  "301-rec1-empty-marble_white": "c6b545562e9963c1",
+  "301-rec1-empty-microcement": "322d553f83a7df78",
+  "301-rec1-empty-travertine": "1be47b6da973085f",
+  "301-rec1-furnished-marble_beige": "5a10edd60f2d8a93",
+  "301-rec1-furnished-marble_white": "9b240d71a875aaa9",
+  "301-rec1-furnished-microcement": "0e9d1bc7be0892ad",
+  "301-rec1-furnished-travertine": "60ea249ba15db1c7",
+  "301-rec2-empty-marble_beige": "871e9889a6093f91",
+  "301-rec2-empty-marble_white": "2ef33cb2f3d591d7",
+  "301-rec2-empty-microcement": "5a69bbe8a70ac467",
+  "301-rec2-empty-travertine": "f075fc9372d91a2d",
+  "301-rec2-furnished-marble_beige": "7f19c76123b32df2",
+  "301-rec2-furnished-marble_white": "0b2fe65f4b14bd33",
+  "301-rec2-furnished-microcement": "9dd61ce82d3c7cf9",
+  "301-rec2-furnished-travertine": "54cf659c97ea8579",
+  "301-sala-empty": "6e132d31152e1352",
+  "301-sala-furnished": "a8b4771600288f92"
+ },
+ "build": "427c58cf6ac85f6c",
+ "closets": [
+  {
+   "id": "lavado",
+   "room": "sala_comedor_cocina",
+   "model": "closet_lavado",
+   "needs": [
+    "recamara_2"
+   ],
+   "label": [
+    12.4235,
+    4.2446,
+    1.5
+   ],
+   "leaves": [
+    {
+     "object": "sala_comedor_cocina_door_S1_leaf_1",
+     "slide": [
+      -0.6731,
+      0.0
+     ]
+    },
+    {
+     "object": "sala_comedor_cocina_door_S1_leaf_2"
+    }
+   ],
+   "bytes": 435717
+  }
+ ],
+ "files": {
+  "scene/balcon_calle.glb": "eb36f970f1",
+  "scene/balcon_calle_lm.jpg": "6e2affc5bb",
+  "scene/balcon_calle_lm.json": "74e684b916",
+  "scene/balcon_calle_probe.jpg": "0ee398ca8c",
+  "scene/balcon_calle_room.json": "77ba1eef88",
+  "scene/bano_1.glb": "2cf0cc65ce",
+  "scene/bano_1_lm.jpg": "5e61bad9bd",
+  "scene/bano_1_lm.json": "80ba2ba6f8",
+  "scene/bano_1_probe.jpg": "921f003430",
+  "scene/bano_1_room.json": "9c0c7fb4c7",
+  "scene/bano_2.glb": "7ee86a3b0d",
+  "scene/bano_2_lm.jpg": "14ca38387b",
+  "scene/bano_2_lm.json": "86cd143130",
+  "scene/bano_2_probe.jpg": "bded229adc",
+  "scene/bano_2_room.json": "d673e7833c",
+  "scene/closet_lavado.glb": "6a4bb21190",
+  "scene/closet_lavado_lm.jpg": "3607841361",
+  "scene/closet_lavado_lm.json": "71f67950bb",
+  "scene/recamara_1.glb": "ca9ed2b1bf",
+  "scene/recamara_1_lm.jpg": "ff69128389",
+  "scene/recamara_1_lm.json": "900fe70178",
+  "scene/recamara_1_probe.jpg": "ebd4b2732d",
+  "scene/recamara_1_room.json": "3f4124fd91",
+  "scene/recamara_2.glb": "2c8cd19797",
+  "scene/recamara_2_lm.jpg": "7b0f5909c9",
+  "scene/recamara_2_lm.json": "0e38b94644",
+  "scene/recamara_2_probe.jpg": "6edba693f5",
+  "scene/recamara_2_room.json": "e797e4d905",
+  "scene/sala_comedor_cocina.glb": "bbfe4381f2",
+  "scene/sala_comedor_cocina_lm.jpg": "3530e99169",
+  "scene/sala_comedor_cocina_lm.json": "4c7b420bdf",
+  "scene/sala_comedor_cocina_probe.jpg": "3c9ab026d6",
+  "scene/sala_comedor_cocina_room.json": "44b52e12d7"
+ },
+ "page": "5456bf2d89"
+}

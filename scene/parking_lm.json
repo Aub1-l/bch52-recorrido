@@ -1,0 +1,33 @@
+{
+ "res": 2048,
+ "px_per_m": 37,
+ "fill": 0.41,
+ "objects": 70,
+ "area_m2": 1251.7,
+ "texels_shared": 0,
+ "triangles": 7486,
+ "room": "parking",
+ "file": "parking_lm.jpg",
+ "range": 3.0,
+ "samples": 256,
+ "bake_seconds": 414,
+ "clipped_share": 0.027795791625976562,
+ "white_balance": [
+  [
+   0.8895,
+   -0.1884,
+   -0.0298
+  ],
+  [
+   0.009,
+   1.0603,
+   -0.0102
+  ],
+  [
+   0.0135,
+   0.0472,
+   1.5441
+  ]
+ ],
+ "note": "light = decode_srgb(texel) * range, white balance included; three.js lightMapIntensity = range * PI"
+}

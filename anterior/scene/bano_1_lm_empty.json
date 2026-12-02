@@ -1,0 +1,33 @@
+{
+ "res": 768,
+ "px_per_m": 106,
+ "fill": 0.6,
+ "triangles": 1957,
+ "room": "bano_1",
+ "file": "bano_1_lm_empty.jpg",
+ "range": 1.4,
+ "samples": 256,
+ "bake_seconds": 134,
+ "device": [
+  "Apple M1 Pro (GPU - 14 cores)"
+ ],
+ "clipped_share": 0.002129448784722222,
+ "white_balance": [
+  [
+   0.9212,
+   -0.1328,
+   -0.0185
+  ],
+  [
+   0.0064,
+   1.0418,
+   -0.0058
+  ],
+  [
+   0.0081,
+   0.0275,
+   1.3174
+  ]
+ ],
+ "note": "light = decode_srgb(texel) * range, white balance included; three.js lightMapIntensity = range * PI"
+}

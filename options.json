@@ -1,0 +1,356 @@
+{
+ "note": "Every price and option of the tour (UI-SPEC 5.6). basePrice is Aubin's working figure of 30 Nov 2026. Every option price is an invented example: put the real figure in `price` and set `example` to false. `apply` is read by viewer.js and explained in SCENE-CONTRACT.md; an empty `apply` on a non-base option means the scene has nothing to change yet. A group with `\"hidden\": true` stays in this file but is left out of the tour (finishes sheet, selection card, total): remove the flag once its alternatives exist in the scene.",
+ "currency": "MXN",
+ "basePrice": 6200000,
+ "groups": [
+  {
+   "id": "countertop",
+   "hidden": true,
+   "name": {
+    "es": "Cubierta de cocina",
+    "en": "Kitchen countertop"
+   },
+   "note": {
+    "es": "La cubierta y el salpicadero cambian juntos.",
+    "en": "The countertop and backsplash change together."
+   },
+   "stops": [
+    "cocina",
+    "sala"
+   ],
+   "focus": [
+    13.5,
+    2.7,
+    0.92
+   ],
+   "kind": "material",
+   "options": [
+    {
+     "id": "granite_leather",
+     "base": true,
+     "name": {
+      "es": "Granito negro, acabado leather",
+      "en": "Leathered black granite"
+     },
+     "price": 0,
+     "example": false,
+     "swatch": "swatches/countertop-granite_leather.jpg",
+     "apply": {}
+    },
+    {
+     "id": "quartz_white",
+     "base": false,
+     "name": {
+      "es": "Cuarzo blanco veteado",
+      "en": "Veined white quartz"
+     },
+     "price": 65000,
+     "example": true,
+     "swatch": "swatches/countertop-quartz_white.jpg",
+     "apply": {}
+    },
+    {
+     "id": "granite_honed",
+     "base": false,
+     "name": {
+      "es": "Granito negro mate",
+      "en": "Honed black granite"
+     },
+     "price": 28000,
+     "example": true,
+     "swatch": "swatches/countertop-granite_honed.jpg",
+     "apply": {}
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "hidden": true,
+   "name": {
+    "es": "Piso de madera",
+    "en": "Wood floor"
+   },
+   "note": {
+    "es": "En sala, comedor, pasillo y recámaras. La cocina lleva microcemento.",
+    "en": "Living and dining room, hallway and bedrooms. The kitchen floor is microcement."
+   },
+   "stops": [
+    "entrada",
+    "sala",
+    "rec1",
+    "rec2"
+   ],
+   "focus": {
+    "entrada": [
+     17.5,
+     2.2,
+     0
+    ],
+    "sala": [
+     17.5,
+     2.2,
+     0
+    ],
+    "rec1": [
+     2.6,
+     2.6,
+     0
+    ],
+    "rec2": [
+     6.4,
+     3.4,
+     0
+    ]
+   },
+   "kind": "material",
+   "options": [
+    {
+     "id": "oak_natural",
+     "base": true,
+     "name": {
+      "es": "Encino americano natural",
+      "en": "Natural American oak"
+     },
+     "price": 0,
+     "example": false,
+     "swatch": "swatches/floor-oak_natural.jpg",
+     "apply": {}
+    },
+    {
+     "id": "oak_herringbone",
+     "base": false,
+     "name": {
+      "es": "Encino en espiga",
+      "en": "Oak herringbone"
+     },
+     "price": 95000,
+     "example": true,
+     "swatch": "swatches/floor-oak_herringbone.jpg",
+     "apply": {}
+    },
+    {
+     "id": "oak_smoked",
+     "base": false,
+     "name": {
+      "es": "Encino ahumado",
+      "en": "Smoked oak"
+     },
+     "price": 48000,
+     "example": true,
+     "swatch": "swatches/floor-oak_smoked.jpg",
+     "apply": {}
+    }
+   ]
+  },
+  {
+   "id": "bath_stone",
+   "name": {
+    "es": "Piedra de los baños",
+    "en": "Bathroom stone"
+   },
+   "note": {
+    "es": "Pisos, regaderas y cubiertas de lavabo de los dos baños.",
+    "en": "Floors, showers and vanity tops in both bathrooms."
+   },
+   "stops": [
+    "rec1",
+    "bano1",
+    "bano2"
+   ],
+   "focus": {
+    "rec1": [
+     3.8,
+     4.9,
+     0.85
+    ],
+    "bano1": [
+     1.65,
+     4.5,
+     0.9
+    ],
+    "bano2": [
+     10.9,
+     2.5,
+     0.9
+    ]
+   },
+   "kind": "material",
+   "options": [
+    {
+     "id": "marble_beige",
+     "base": true,
+     "name": {
+      "es": "Mármol beige",
+      "en": "Beige marble"
+     },
+     "price": 0,
+     "example": false,
+     "swatch": "swatches/bath_stone-marble_beige.jpg",
+     "apply": {}
+    },
+    {
+     "id": "marble_white",
+     "base": false,
+     "name": {
+      "es": "Mármol blanco",
+      "en": "White marble"
+     },
+     "price": 72000,
+     "example": true,
+     "swatch": "swatches/bath_stone-marble_white.jpg",
+     "apply": {
+      "materials": {
+       "bath_floor": {
+        "map": "textures/marble_white.jpg",
+        "repeat": 1.875
+       },
+       "bath_shower_wall": {
+        "map": "textures/marble_white.jpg",
+        "repeat": 1.875
+       },
+       "bath_vanity_top": {
+        "map": "textures/marble_white.jpg",
+        "repeat": 0.625
+       },
+       "bath_skirting": {
+        "map": "textures/marble_white.jpg",
+        "repeat": 0.625
+       }
+      }
+     }
+    },
+    {
+     "id": "microcement",
+     "base": false,
+     "name": {
+      "es": "Microcemento gris",
+      "en": "Gray microcement"
+     },
+     "price": 30000,
+     "example": true,
+     "swatch": "swatches/bath_stone-microcement.jpg",
+     "apply": {
+      "materials": {
+       "bath_floor": {
+        "map": "textures/microcement.jpg",
+        "repeat": 1.6667
+       },
+       "bath_shower_wall": {
+        "map": "textures/microcement.jpg",
+        "repeat": 1.6667
+       },
+       "bath_vanity_top": {
+        "map": "textures/microcement.jpg",
+        "repeat": 0.5556
+       },
+       "bath_skirting": {
+        "map": "textures/microcement.jpg",
+        "repeat": 0.5556
+       }
+      }
+     }
+    },
+    {
+     "id": "travertine",
+     "base": false,
+     "name": {
+      "es": "Travertino fiorito",
+      "en": "Fiorito travertine"
+     },
+     "price": 45000,
+     "example": true,
+     "swatch": "swatches/bath_stone-travertine.jpg",
+     "apply": {
+      "materials": {
+       "bath_floor": {
+        "map": "textures/travertine.jpg",
+        "repeat": 1.25
+       },
+       "bath_shower_wall": {
+        "map": "textures/travertine.jpg",
+        "repeat": 1.25
+       },
+       "bath_vanity_top": {
+        "map": "textures/travertine.jpg",
+        "repeat": 0.4167
+       },
+       "bath_skirting": {
+        "map": "textures/travertine.jpg",
+        "repeat": 0.4167
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "oven_tower",
+   "hidden": true,
+   "name": {
+    "es": "Torre de horno",
+    "en": "Oven tower"
+   },
+   "note": {
+    "es": "Mueble alto de encino con horno integrado, como en el plano de la cocina.",
+    "en": "A tall oak unit with a built-in oven, as drawn on the kitchen plan."
+   },
+   "stops": [
+    "cocina"
+   ],
+   "focus": [
+    13.88,
+    4.5,
+    1.1
+   ],
+   "kind": "visibility",
+   "options": [
+    {
+     "id": "none",
+     "base": true,
+     "name": {
+      "es": "Sin torre",
+      "en": "No tower"
+     },
+     "price": 0,
+     "example": false,
+     "swatch": "swatches/oven_tower-none.jpg",
+     "apply": {}
+    },
+    {
+     "id": "oak",
+     "base": false,
+     "name": {
+      "es": "Torre de encino con horno",
+      "en": "Oak tower with oven"
+     },
+     "price": 85000,
+     "example": true,
+     "swatch": "swatches/oven_tower-oak.jpg",
+     "apply": {}
+    }
+   ]
+  }
+ ],
+ "flats": {
+  "101": {
+   "basePrice": 9000000,
+   "example": true
+  },
+  "201": {
+   "basePrice": 6200000,
+   "example": true
+  },
+  "202": {
+   "basePrice": 6200000,
+   "example": true
+  },
+  "301": {
+   "basePrice": 6200000,
+   "example": true
+  },
+  "302": {
+   "basePrice": 6200000,
+   "example": true
+  }
+ }
+}

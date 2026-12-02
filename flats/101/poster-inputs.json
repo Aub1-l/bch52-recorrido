@@ -1,0 +1,13 @@
+{
+ "flat": "101",
+ "what": "poster-wide.jpg and poster-tall.jpg: the flat's entrance, rendered at this camera (UI-SPEC-BUILDING 6.1)",
+ "stop": "entrada",
+ "pos": [
+  16.64,
+  3.4
+ ],
+ "yaw": -180,
+ "pitch": -5,
+ "eye": 1.6,
+ "floor": 1.59
+}

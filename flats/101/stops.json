@@ -1,0 +1,144 @@
+{
+ "flat": "101",
+ "note": "101's own file, for the gate and the first bake: ASSUMPTION by builder Z (2 Dec 2026), made by r101/tools/stops_101.py from the walk maps. The format is explained in 201's stops.json.",
+ "eye": 1.6,
+ "extra": {
+  "closet_lavado": "cocina"
+ },
+ "stops": [
+  {
+   "id": "entrada",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    16.64,
+    3.4
+   ],
+   "yaw": -180,
+   "pitch": -5
+  },
+  {
+   "id": "sala",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    18.56,
+    2.38
+   ],
+   "yaw": -165,
+   "pitch": -5
+  },
+  {
+   "id": "cocina",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    12.78,
+    4.8
+   ],
+   "yaw": 75,
+   "pitch": -9
+  },
+  {
+   "id": "tv",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    10.24,
+    2.6
+   ],
+   "yaw": -180,
+   "pitch": -5,
+   "name": "estancia_tv"
+  },
+  {
+   "id": "patio",
+   "plan": "patio_terraza",
+   "room": "patio_terraza",
+   "pos": [
+    9.64,
+    5.24
+   ],
+   "yaw": -135,
+   "pitch": -5
+  },
+  {
+   "id": "aseo",
+   "plan": "sanitario",
+   "room": "sanitario",
+   "pos": [
+    9.88,
+    1.08
+   ],
+   "yaw": -165,
+   "pitch": -12,
+   "name": "medio_bano"
+  },
+  {
+   "id": "rec1",
+   "plan": "recamara_1",
+   "room": "recamara_1",
+   "pos": [
+    6.4,
+    4.86
+   ],
+   "yaw": 45,
+   "pitch": -7
+  },
+  {
+   "id": "bano1",
+   "plan": "bano_1",
+   "room": "bano_1",
+   "pos": [
+    9.42,
+    8.9
+   ],
+   "yaw": 0,
+   "pitch": -14
+  },
+  {
+   "id": "rec2",
+   "plan": "recamara_2",
+   "room": "recamara_2",
+   "pos": [
+    1.92,
+    7.48
+   ],
+   "yaw": -15,
+   "pitch": -7
+  },
+  {
+   "id": "bano2",
+   "plan": "bano_2",
+   "room": "bano_2",
+   "pos": [
+    3.34,
+    6.2
+   ],
+   "yaw": 165,
+   "pitch": -12
+  },
+  {
+   "id": "rec3",
+   "plan": "recamara_3",
+   "room": "recamara_3",
+   "pos": [
+    3.34,
+    3.16
+   ],
+   "yaw": -75,
+   "pitch": -7
+  },
+  {
+   "id": "bano3",
+   "plan": "bano_3",
+   "room": "bano_3",
+   "pos": [
+    3.14,
+    4.3
+   ],
+   "yaw": -180,
+   "pitch": -12
+  }
+ ]
+}

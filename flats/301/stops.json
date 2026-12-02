@@ -1,0 +1,98 @@
+{
+ "flat": "301",
+ "note": "301's own file. Its eight stops have 201's positions (Jarvis, 1 Dec 2026: use 201's stops): 301 has the same plan. The format is explained in 201's stops.json.",
+ "eye": 1.6,
+ "extra": {
+  "closet_lavado": "cocina"
+ },
+ "stops": [
+  {
+   "id": "entrada",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    16.3,
+    3.88
+   ],
+   "yaw": -30,
+   "pitch": -5
+  },
+  {
+   "id": "sala",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    18.95,
+    2.35
+   ],
+   "yaw": 180,
+   "pitch": -5
+  },
+  {
+   "id": "cocina",
+   "plan": "sala_comedor_cocina",
+   "room": "sala_comedor_cocina",
+   "pos": [
+    14.48,
+    1.3
+   ],
+   "yaw": 135,
+   "pitch": -9
+  },
+  {
+   "id": "balcon",
+   "plan": "balcon_calle",
+   "room": "balcon_calle",
+   "pos": [
+    20.3,
+    3.05
+   ],
+   "yaw": -40,
+   "pitch": -4
+  },
+  {
+   "id": "rec1",
+   "plan": "recamara_1",
+   "room": "recamara_1",
+   "pos": [
+    4.3,
+    2.62
+   ],
+   "yaw": 200,
+   "pitch": -7
+  },
+  {
+   "id": "bano1",
+   "plan": "bano_1",
+   "room": "bano_1",
+   "pos": [
+    2.9,
+    4.25
+   ],
+   "yaw": 180,
+   "pitch": -14
+  },
+  {
+   "id": "rec2",
+   "plan": "recamara_2",
+   "room": "recamara_2",
+   "pos": [
+    5.55,
+    2.72
+   ],
+   "yaw": 56,
+   "pitch": -12
+  },
+  {
+   "id": "bano2",
+   "plan": "bano_2",
+   "room": "bano_2",
+   "pos": [
+    8.8,
+    1.98
+   ],
+   "yaw": 22,
+   "pitch": -12
+  }
+ ]
+}
