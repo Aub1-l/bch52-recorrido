@@ -1,0 +1,33 @@
+{
+ "res": 1024,
+ "px_per_m": 87,
+ "fill": 0.4,
+ "triangles": 40619,
+ "room": "patio_terraza",
+ "file": "patio_terraza_lm_empty.jpg",
+ "range": 2.4,
+ "samples": 256,
+ "bake_seconds": 65,
+ "device": [
+  "Apple M1 Pro (GPU - 14 cores)"
+ ],
+ "clipped_share": 0.00022602081298828125,
+ "white_balance": [
+  [
+   0.8895,
+   -0.1884,
+   -0.0298
+  ],
+  [
+   0.009,
+   1.0603,
+   -0.0102
+  ],
+  [
+   0.0135,
+   0.0472,
+   1.5441
+  ]
+ ],
+ "note": "light = decode_srgb(texel) * range, white balance included; three.js lightMapIntensity = range * PI"
+}

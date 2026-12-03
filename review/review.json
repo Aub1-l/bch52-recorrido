@@ -4,7 +4,7 @@
     "es": "Solo para revisión, colores aproximados",
     "en": "For review only, approximate colors"
   },
-  "furnishedOnly": true,
+  "furnishedOnly": false,
   "groups": [
     {
       "id": "shade_floor",

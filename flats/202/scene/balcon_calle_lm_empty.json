@@ -1,0 +1,33 @@
+{
+ "res": 704,
+ "px_per_m": 98,
+ "fill": 0.47,
+ "triangles": 20493,
+ "room": "balcon_calle",
+ "file": "balcon_calle_lm_empty.jpg",
+ "range": 2.3,
+ "samples": 256,
+ "bake_seconds": 58,
+ "device": [
+  "Apple M1 Pro (GPU - 14 cores)"
+ ],
+ "clipped_share": 0.0005568827479338843,
+ "white_balance": [
+  [
+   0.8895,
+   -0.1884,
+   -0.0298
+  ],
+  [
+   0.009,
+   1.0603,
+   -0.0102
+  ],
+  [
+   0.0135,
+   0.0472,
+   1.5441
+  ]
+ ],
+ "note": "light = decode_srgb(texel) * range, white balance included; three.js lightMapIntensity = range * PI"
+}
