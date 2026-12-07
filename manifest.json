@@ -211,9 +211,9 @@
    "bytes": 2210354
   }
  ],
- "shell_bytes": 1103884,
+ "shell_bytes": 1104009,
  "finishes_bytes": 217553,
- "total_bytes": 25898764,
+ "total_bytes": 25735549,
  "empty_bytes": 1607834,
  "photos": {
   "201-balcon-empty-marble_beige": "0818f769ff708325",
@@ -306,11 +306,11 @@
   "scene/core_lm.jpg": "ed8d2b2bd6",
   "scene/core_lm.json": "3a418ea3a8",
   "scene/core_probe.jpg": "5982f0e564",
-  "scene/parking.glb": "02588a9218",
-  "scene/parking.json": "0c617e70d4",
-  "scene/parking_lm.jpg": "f67c431341",
-  "scene/parking_lm.json": "c477f6c530",
-  "scene/parking_probe.jpg": "5a54b68b9d",
+  "scene/parking.glb": "1ff2da4345",
+  "scene/parking.json": "4dd0e3aad6",
+  "scene/parking_lm.jpg": "ba5f26ac8e",
+  "scene/parking_lm.json": "1149de5ff4",
+  "scene/parking_probe.jpg": "bebd4205c2",
   "scene/recamara_1.glb": "8581bdb9a4",
   "scene/recamara_1_lm.jpg": "12b404af12",
   "scene/recamara_1_lm.json": "9254920e01",
@@ -370,7 +370,7 @@
   "review/shade_steel-black.jpg": "5cf1870953",
   "review/shade_steel-white.jpg": "ea734966ad"
  },
- "page": "a0f60a17c5",
+ "page": "08279c3cc8",
  "closets": [
   {
    "id": "lavado",
@@ -437,7 +437,7 @@
   {
    "id": "parking",
    "lit": true,
-   "bytes": 4153989
+   "bytes": 3990673
   }
  ],
  "review": "review/review.json"
