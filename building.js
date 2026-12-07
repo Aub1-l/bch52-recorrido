@@ -169,6 +169,7 @@ function open(a, model) {
   model.position.y = -base;
   v.world.add(model);
   Object.assign(a, { model, state: 'ready' });
+  hangLifts(a, model);
   net.shut.delete(a.id);
   for (const undo of a.covers.splice(0)) undo();   // only now: the panel goes when there is floor behind it
   cover();
@@ -211,6 +212,7 @@ function takeOut(id) {
   } else if (a) {
     a.gen = (a.gen ?? 0) + 1;
     for (const b of areas.values()) for (const undo of b.covers.splice(0)) undo();   // the glass is put back before its model goes
+    for (const [floor, e] of liftDoors) if (e.area === id) liftDoors.delete(floor);   // its lift's leaves go with it: shut when it comes back
     if (a.model) dispose(a.model);
     Object.assign(a, { model: null, state: 'known' });
   }
@@ -368,7 +370,7 @@ export function frame(dt, now, want, tapped) {
     if (!parts.has(d.id)) parts.set(d.id, hang({ ...v, world: scope(d.id) }, d));   // the leaf is in the flat's own model
     changed = drawDoor(parts.get(d.id), d) || changed;
   }
-  return changed;
+  return slideLifts(dt) || changed;
 }
 
 // A flat that is in the tour has a door where the hall says "not in the tour" (edge.flat): that limit goes.
@@ -383,11 +385,29 @@ export function spotAt(hit) {   // where a tap on this ray hit leads, with the h
   return spot && { ...spot, z: spot.z - base };
 }
 const beside = (d) => d.link.pair.some((f) => f.id === v.pose.floor);
+const tops = new WeakMap();   // an object -> the height of its top in the scene, measured once from its geometry
+function topOf(o) {
+  if (!tops.has(o)) {
+    const p = new v.THREE.Vector3();
+    let hi = -Infinity;
+    o.updateWorldMatrix(true, true);
+    o.traverse((m) => { const at = m.geometry?.attributes.position; for (let i = 0; i < (at?.count ?? 0); i++) hi = Math.max(hi, p.fromBufferAttribute(at, i).applyMatrix4(m.matrixWorld).y); });
+    tops.set(o, hi);
+  }
+  return tops.get(o);
+}
+// How high above its floor a tap on a shut door counts: as high as what closes the doorway on the visitor's side is drawn. In a hall, S's
+// door (2.40) or the panel that stands in for it; in the flat, its leaf (the first of core.json doors[].objects), hung or not: with the
+// halls out of memory there is no hung part. Nothing drawn there: no height (code review 14, A5).
+function doorHeight(d) {
+  const f = v.pose.floor, o = net.floors.get(f)?.area === 'core' ? v.world.getObjectByName(`S_${f}_door_${d.id}`) ?? v.world.getObjectByName(`door panel ${d.id}`) : scope(d.id).getObjectByName(d.objects?.[0]);
+  return o ? topOf(o) + base - d.link.pair[0].z : 0;
+}
 export function doorAt(hit) {
   if (!hit) return null;
   for (const d of net.doors.values()) if (beside(d)) {
     const part = parts.get(d.id), up = hit.point.y + base - d.link.pair[0].z;   // a shut door: anything in its doorway counts, because the panel on 201's hall side is still part of the frame
-    if (d.state === 'shut' && up > 0.05 && up < 2.1 && F.distance(d.link.a, d.link.b, hit.point.x, -hit.point.z) < 0.12) return d;
+    if (d.state === 'shut' && up > 0.05 && F.distance(d.link.a, d.link.b, hit.point.x, -hit.point.z) < 0.12 && up < doorHeight(d)) return d;
     for (let o = hit.object; o && part; o = o.parent) if (o === part.pivot || part.hide.includes(o)) return d;
   }
   return null;
@@ -417,3 +437,64 @@ export function liftHit(hit) {   // a tap on the lift door of the visitor's own 
   for (let o = lift && hit?.object; o; o = o.parent) if (o.name.startsWith(lift.object)) return true;   // the line between its two leaves is an object of its own
   return false;
 }
+
+// --- the lift's doors (Aubin, 7 Dec 2026: "add an elevator animation when you click on it so it opens") ---------------------------------
+// core.json `lifts`: each level's two leaves (children of its lift door's frame), the way each slides open and how far. A tap on the lift
+// opens that level's leaves, then the level list shows; a ride arrives with the new level's leaves open, and they slide shut. An area
+// without `lifts` (an older core) works as before: the list at once.
+const LIFT_MS = 900, LIFT_AWAY = 0.5;   // ms to open or to shut; metres the visitor may move from where they asked before the leaves shut again
+const liftDoors = new Map();   // floor -> { floor, area, leaves: [{ o, shut: [x, y, z], axis, travel }], k: 0 shut to 1 open, to, then, from }
+let liftJumped = false;        // leaves put at once (reduced motion, or an arrival): one frame to draw
+function hangLifts(a, model) {   // the leaves as the model arrives are shut
+  for (const l of a.data.lifts ?? []) {
+    const leaves = [];
+    for (const q of l.leaves ?? []) {
+      const o = model.getObjectByName(q.node);
+      if (o) leaves.push({ o, shut: [o.position.x, o.position.y, o.position.z], axis: q.axis, travel: q.travel });
+      else console.warn(`the lift on ${l.floor}: ${q.node} is not in ${a.id}.glb`);
+    }
+    if (leaves.length) liftDoors.set(l.floor, { floor: l.floor, area: a.id, leaves, k: 0, to: 0, then: null, from: null });
+  }
+}
+function slide(e, k) {   // position = shut + axis * travel * k, eased in and out
+  const s = k * k * (3 - 2 * k);
+  e.k = k;
+  for (const q of e.leaves) q.o.position.set(...q.shut.map((c, i) => c + q.axis[i] * q.travel * s));
+}
+function slideLifts(dt) {   // one frame. True while a leaf moves; nothing is drawn again once they rest
+  let moved = liftJumped;
+  liftJumped = false;
+  for (const e of liftDoors.values()) {
+    if (e.from && (e.floor !== v.pose.floor || Math.hypot(v.pose.x - e.from.x, v.pose.y - e.from.y) > LIFT_AWAY)) Object.assign(e, { to: 0, then: null, from: null });   // walked away
+    if (e.k === e.to) continue;
+    slide(e, v.reduced.matches ? e.to : Math.min(1, Math.max(0, e.k + (e.to ? 1 : -1) * dt * 1000 / LIFT_MS)));
+    moved = true;
+    if (e.k === 1 && e.then) { const then = e.then; e.then = null; then(); }
+  }
+  return moved;
+}
+// A tap on the lift, or its label: the leaves of the visitor's level open, then `then` (the level list).
+export function liftOpen(then) {
+  const e = liftDoors.get(v.pose.floor);
+  if (!e) return then();
+  Object.assign(e, { to: 1, then, from: { x: v.pose.x, y: v.pose.y } });
+  if (v.reduced.matches && e.k !== 1) { slide(e, 1); liftJumped = true; }
+  if (e.k === 1) { e.then = null; then(); }
+}
+export function liftShut(floor = v.pose.floor) {   // the list closed without a level
+  const e = liftDoors.get(floor);
+  if (!e) return;
+  Object.assign(e, { to: 0, then: null, from: null });
+  if (v.reduced.matches && e.k) { slide(e, 0); liftJumped = true; }
+}
+export function liftArrived(floor) {   // behind the travel card, after a ride: that level's leaves open, to slide shut; every other level's shut
+  for (const e of liftDoors.values()) { Object.assign(e, { to: 0, then: null, from: null }); slide(e, e.floor === floor && !v.reduced.matches ? 1 : 0); }
+  liftJumped = true;
+}
+// Where a ride to this level ends: core.json lifts[].arrive (1.10 m in front of the door, facing the hall), where the visitor can stand.
+// null: no such point, and the ride ends at the hall's stop, as before.
+export function liftArrival(floor) {
+  const a = [...areas.values()].flatMap((x) => x.data.lifts ?? []).find((l) => l.floor === floor)?.arrive;
+  return a && F.stands(net, { floor, x: a.x, y: a.y }) ? { x: a.x, y: a.y, yaw: a.facing ?? 0, pitch: 0 } : null;
+}
+export const liftState = (floor = v.pose.floor) => { const e = liftDoors.get(floor); return e ? { k: e.k, to: e.to } : null; };   // null: no leaves to move

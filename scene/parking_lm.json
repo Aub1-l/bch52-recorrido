@@ -10,8 +10,8 @@
  "file": "parking_lm.jpg",
  "range": 3.0,
  "samples": 256,
- "bake_seconds": 414,
- "clipped_share": 0.027795791625976562,
+ "bake_seconds": 456,
+ "clipped_share": 0.029011249542236328,
  "white_balance": [
   [
    0.8895,

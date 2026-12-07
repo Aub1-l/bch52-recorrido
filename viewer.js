@@ -6,6 +6,7 @@
 import * as THREE from './vendor/three-0.187.0/three.min.js';
 import { clear as straight, route } from './walk.js';
 import * as B from './building.js';
+import { fitFov } from './embed.js';
 import { pick } from './labels.js';
 
 const DEG = Math.PI / 180;
@@ -55,7 +56,7 @@ const mirrors = [];                // { live, still, at, n }: the planar reflect
 export const stats = { rayMs: 0, drawMs: 0, triangles: 0, calls: 0 };  // last pointer ray and last frame, for measuring (not shown)
 const shift = { x: 0, y: 0, from: [0, 0], to: [0, 0], t0: -1e9 };
 
-export const { walkable, built, where, know, load, status, areaOf, network, altitude, waitingFor, edgeAt, lifts, standing, areasLoading, flatIds, keyOf, gen, zoneOf, current, enter, startZone, zoneDoors, fetchedAhead } = B;
+export const { walkable, built, where, know, load, status, areaOf, network, altitude, waitingFor, edgeAt, lifts, standing, areasLoading, flatIds, keyOf, gen, zoneOf, current, enter, startZone, zoneDoors, fetchedAhead, liftOpen, liftShut, liftArrived, liftArrival, liftState } = B;
 // The other flats of the tour, from ui.js: their files' hashes join the manifest's, so address() finds them (UI-SPEC-BUILDING 3, 5).
 export function setFlats(list) {
   for (const f of list) for (const [path, hash] of Object.entries(f.manifest.files ?? {})) (manifest.files ??= {})[f.path + path] = hash;
@@ -801,8 +802,29 @@ function step(now) {
   if (t === 1) { glide = null; held = null; }
 }
 
+// The embedded start (Aubin, 7 Dec 2026): the site clip's last eye height and lens, until the visitor's first move (a turn, a step, a tap to walk
+// or a key); then 600 ms back to the tour's own eye height and field of view, and the usual rules apply (embed.js, ui.js view=).
+const HOLD_MS = 600;
+let hold = null;   // { eye, fov, aspect, at: the pose it holds, t: null until the first move, then 0 to 1 }
+const poseKey = () => `${pose.floor},${pose.x},${pose.y},${pose.yaw},${pose.pitch}`;
+export function holdView(h) { hold = { ...h, at: poseKey(), t: null }; dirty = true; }
+export const holding = () => (hold ? { eye: hold.eye, fov: hold.fov, t: hold.t } : null);   // for the tests
+function stepHold(dt) {   // once a frame: true while the held start changes the camera
+  if (!hold || (hold.t === null && poseKey() === hold.at)) return false;
+  hold.t = reduced.matches ? 1 : Math.min(1, (hold.t ?? 0) + dt * 1000 / HOLD_MS);
+  if (hold.t === 1) { hold = null; resize(); }
+  return true;
+}
+function lens() {   // this frame's eye height; while the start is held, also its field of view (the clip's frame, fitted to this screen)
+  if (!hold) return eye;
+  const k = hold.t ? hold.t * hold.t * (3 - 2 * hold.t) : 0, w = canvas.clientWidth, h = canvas.clientHeight, fit = fitFov(hold.fov, hold.aspect, w / h);
+  camera.fov = fit + ((w >= h ? 62 : 78) - fit) * k;
+  camera.updateProjectionMatrix();
+  return hold.eye + (eye - hold.eye) * k;
+}
+
 function draw() {
-  camera.position.set(pose.x, eye + B.z(), -pose.y);
+  camera.position.set(pose.x, lens() + B.z(), -pose.y);
   camera.rotation.set(pose.pitch * DEG, pose.yaw * DEG - Math.PI / 2, 0);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (shift.x || shift.y) camera.setViewOffset(w, h, shift.x, shift.y, w, h); else if (camera.view) camera.clearViewOffset();
@@ -852,6 +874,7 @@ function frame(now) {
     if (door) hover = null;
     else hover = floorAt(hover.cx, hover.cy).spot;
   }
+  if (stepHold(dt)) dirty = true;
   placeRing(now);
   if (now - lastMarkers > 250 && world.children.length) { lastMarkers = now; updateMarkers(); }
   if (dirty || drawn !== `${pose.x},${pose.y},${pose.yaw},${pose.pitch}`) draw();  // nothing moved: no new frame

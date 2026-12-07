@@ -1,17 +1,22 @@
 {
- "res": 1984,
+ "res": 2048,
  "px_per_m": 100,
- "fill": 0.56,
- "objects": 101,
- "area_m2": 218.4,
+ "fill": 0.58,
+ "objects": 123,
+ "area_m2": 230.3,
  "texels_shared": 0,
- "triangles": 3056,
+ "triangles": 3386,
+ "cabins": {
+  "px_per_m": 50,
+  "area_m2": 48.3,
+  "atlas_share": 0.0292
+ },
  "room": "core",
  "file": "core_lm.jpg",
  "range": 3.0,
  "samples": 256,
- "bake_seconds": 522,
- "clipped_share": 0.022854204604578564,
+ "bake_seconds": 717,
+ "clipped_share": 0.02346968650817871,
  "white_balance": [
   [
    0.8895,

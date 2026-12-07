@@ -8,11 +8,11 @@
  "file": "sala_comedor_cocina_lm.jpg",
  "range": 3.0,
  "samples": 256,
- "bake_seconds": 964,
+ "bake_seconds": 979,
  "device": [
   "Apple M1 Pro (GPU - 14 cores)"
  ],
- "clipped_share": 0.009647130966186523,
+ "clipped_share": 0.009894132614135742,
  "white_balance": [
   [
    0.8895,

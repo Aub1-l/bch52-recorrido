@@ -21,7 +21,7 @@ export function makePlaces(ui) {
   let picked = null;   // the flat marked on the plan (3.2): tapped there, or the visitor's own
   let opening = false;  // the travel card is crossing a door: its wait says so
   let named = false;    // the card showed where the visitor goes: then the place pill doesn't say it again
-  let levels = null, level = null, chosen = null, walked = 0, drawn = '', target = null, waiting = '', told = '', hushed = -Infinity, liftFloor = null, journal = null, quiet = false;
+  let levels = null, level = null, chosen = null, walked = 0, drawn = '', target = null, waiting = '', told = '', hushed = -Infinity, liftFloor = null, journal = null, quiet = false, liftShown = false;
 
   // --- which stop, which level ---------------------------------------------------------------
   const where = (s) => ({ x: s.pos[0], y: s.pos[1], z: V.altitude({ floor: s.floor, x: s.pos[0], y: s.pos[1] }) });
@@ -36,7 +36,7 @@ export function makePlaces(ui) {
     }
     const now = planLevel(V.network(), { floor: f.id, z: V.altitude() }, level);
     if (now !== level || V.state.walked - walked > 1) { if (now !== level || chosen) chosen = null; level = now; walked = V.state.walked; }
-    if (ui.open().includes($('lift')) && f.id !== liftFloor) ui.closeIt($('lift'));
+    if (ui.open().includes($('lift')) && (f.id !== liftFloor || V.liftState()?.to === 0)) ui.closeIt($('lift'));   // another level, or walked away: its doors shut
     draw();
     if (!ui.started()) return;
     journal.save();
@@ -130,12 +130,12 @@ export function makePlaces(ui) {
   const isFar = (p) => { const a = floor(p.floor), b = floor(V.pose.floor); return a.area !== b.area || a.space !== b.space || (a.space === 'comun' && planLevel(V.network(), { floor: a.id, z: V.altitude(p) }, null) !== level); };
   const loaded = (id) => V.status(id) === 'ready';
   // Every jump, Back, link and door button goes here. Another zone is entered behind the black (building.js enter(): the one left is taken out).
-  async function trip(p, s, { panel = false, done, door = false, stay = false } = {}) {
+  async function trip(p, s, { panel = false, done, door = false, stay = false, landed } = {}) {   // landed: behind the black, once there
     const id = V.zoneOf(p.floor), room = s?.sid ? s.room : null;   // a stop in another flat needs its own room too, not only the flat's first
     const ready = () => V.current() === id && loaded(id) && (!room || V.state.rooms.has(room));
     const load = () => (V.current() === id && loaded(id) ? Promise.resolve(true) : V.enter(id)).then((ok) => ok && (!room || V.loadRoom(room).then(() => true, () => false)));
     opening = door;
-    const ended = await travel.go({ words: words(p, s), ready, load, stay, zone: door || V.current() !== id, arrive: () => { quiet = named; V.place(p); if (s) ui.setCurrent(s); } });
+    const ended = await travel.go({ words: words(p, s), ready, load, stay, zone: door || V.current() !== id, arrive: () => { quiet = named; V.place(p); if (s) ui.setCurrent(s); landed?.(); } });
     if (ended !== 'arrived') return ended;
     target = null;
     tick(); ui.render();
@@ -160,15 +160,22 @@ export function makePlaces(ui) {
     const s = (sid && list.find((o) => own(o) === sid)) ?? list.find((o) => own(o) === 'entrada') ?? list[0];
     if (s) jump(s);
   }
-  // To a stop: as always within a flat or on one level of the shared areas, else with the travel card.
-  function jump(s, photo = false) {
-    const p = { floor: s.floor ?? '201', x: s.pos[0], y: s.pos[1], yaw: s.yaw, pitch: s.pitch ?? 0 };
+  // To a stop: as always within a flat or on one level of the shared areas, else with the travel card. lift: a ride's own arrival, { at, landed }.
+  function jump(s, photo = false, lift = null) {
+    const p = { floor: s.floor ?? '201', x: s.pos[0], y: s.pos[1], yaw: s.yaw, pitch: s.pitch ?? 0, ...lift?.at };
     if (!V.built() || (!isFar(p) && loaded(V.areaOf(p.floor)) && !target)) { V.goToStop(s, photo); return; }
     const from = ui.current();
     target = s;
     for (const el of [...ui.open()].reverse()) ui.closeIt(el);
     const panel = journal.jump();
-    trip(p, s, { panel, done: () => photo && V.goToStop(s, true) }).then((ended) => { if (ended === 'cancelled') { target = null; ui.setCurrent(from); journal.back(); } });
+    return trip(p, s, { panel, done: () => photo && V.goToStop(s, true), landed: lift?.landed }).then((ended) => { if (ended === 'cancelled') { target = null; ui.setCurrent(from); journal.back(); } return ended; });
+  }
+  // A level of the lift (Aubin, 7 Dec 2026): its doors stay open behind the black; the new level's are open on arrival, and slide shut.
+  // It ends where core.json's `lifts` says (V.liftArrival), else at the hall's stop as before.
+  function ride(s) {
+    const going = jump(s, false, { at: V.liftArrival(s.floor), landed: () => V.liftArrived(s.floor) });
+    if (going) going.then((ended) => { if (ended !== 'arrived') V.liftShut(); });
+    else ui.closeIt($('lift'));
   }
   function goBack(p) {   // Back or Forward to a place
     travel.stop();
@@ -212,7 +219,7 @@ export function makePlaces(ui) {
     ui.store.set('hallSeen', '1');
     ui.message(t(V.lifts().some((l) => l.floor === f.id) ? 'nudge.hall' : 'nudge.hall.stairs'), { act: null, ms: 4000 });
   }
-  V.state.onLift = openLift;
+  V.state.onLift = () => V.liftOpen(openLift);   // the doors open first (building.js); without `lifts` in core.json, the list at once
   V.state.onCross = cross;
   V.state.onEdge = (hit) => { if (hit) limit(V.edgeAt(hit.point.x, -hit.point.z)); };
   V.state.onLimit = limit;
@@ -235,7 +242,7 @@ export function makePlaces(ui) {
       const s = common.find((o) => o.floor === b.dataset.floor);
       if (s && s.floor !== V.pose.floor) jump(s);
     }
-    else if ((b = on('[data-lift]'))) { const s = common.find((o) => o.id === b.dataset.lift); ui.closeIt($('lift')); if (s.floor !== V.pose.floor) jump(s); }
+    else if ((b = on('[data-lift]'))) { const s = common.find((o) => o.id === b.dataset.lift); if (s.floor !== V.pose.floor) ride(s); else ui.closeIt($('lift')); }   // ride() closes it
   });
   $('levb').addEventListener('click', () => ui.openIt($('rooms')));
   $('travelCancel').addEventListener('click', () => travel.press('cancel'));
@@ -265,7 +272,12 @@ export function makePlaces(ui) {
       if (words) travel.go({ words: wordsHere(), ready: () => true, load: async () => true, arrive() {} });
       ui.render();
     },
-    panel: () => { document.documentElement.classList.toggle('lift-open', ui.open().includes($('lift'))); journal?.sync(); },
+    panel: () => {
+      const lift = ui.open().includes($('lift'));
+      if (liftShown && !lift && !target) V.liftShut();   // the list closed without a level (a ride sets target first): the doors shut
+      liftShown = lift;
+      document.documentElement.classList.toggle('lift-open', lift); journal?.sync();
+    },
     reopened: () => { chosen = null; picked = null; drawn = ''; draw(); },
     flatAt(x, y) {   // the flat on the shown level's plan at a point in metres: its outline or one of its rooms
       const d = levels?.levels[shown()];

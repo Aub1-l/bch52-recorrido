@@ -3,7 +3,8 @@
 // Section numbers in the comments are those of UI-SPEC.md.
 import { STRINGS } from './strings.js';
 import { BUILDING, CHANGED, MANY } from './strings-building.js';
-import { startAt } from './address.js';
+import { atOf, startAt } from './address.js';
+import { checkView, CLIP, notifier, parseView } from './embed.js';
 import { drawWays, showPlace, tapWay } from './building-ui.js';
 import { textWidth } from './labels.js';
 import { stopOn } from './places.js';
@@ -26,6 +27,8 @@ const query = new URLSearchParams(location.search);
 const hash = new URLSearchParams(location.hash.slice(1));
 const STEPPER_PHOTO = true;  // UI-SPEC-BUILDING OPEN 8, not decided by Aubin: do the stepper arrows open a stop's photo too? (the Designer's recommendation)
 const bare = query.has('bare');  // scene only, no first screen and no interface: for critic screenshots
+const embed = !bare && hash.get('embed') === '1', tell = embed ? notifier() : null;  // inside the LMB website (embed.js): without it nothing changes
+let told = false, opened = null, booted = false;  // the first frame after the start was reported; the stop it opened at; boot() ran once
 
 let lang = ['es', 'en'].includes(hash.get('lang')) ? hash.get('lang') : store.get('lang') === 'en' ? 'en' : 'es';
 let controls = store.get('controls') === 'alt' ? 'alt' : 'default';
@@ -93,7 +96,7 @@ const stopName = (s) => t(`stop.${s.name ?? s.id}`);
 function address() {
   const c = options.groups.filter((g) => choice[g.id]).map((g) => `${g.id}:${choice[g.id]}`).join(',');
   const at = places?.at();
-  return `#lang=${lang}${at ? `&at=${at}${V.photoShown()?.state === 'photo' ? '&foto=1' : ''}` : ''}${c ? `&c=${c}` : ''}${furnished ? '' : '&furnished=0'}`;
+  return `#lang=${lang}${at ? `&at=${at}${V.photoShown()?.state === 'photo' ? '&foto=1' : ''}` : ''}${c ? `&c=${c}` : ''}${furnished ? '' : '&furnished=0'}${embed ? '&embed=1' : ''}`;
 }
 function saveHash() {
   if (!options) return;  // the choices in the address have not been read yet
@@ -123,6 +126,7 @@ function renderStart() {
 }
 function fail(kind, err) {
   console.error(err);
+  if (embed) { $('first').hidden = false; tell('error', hash.get('at')); }
   failure = kind;
   $('intro').hidden = true; $('failure').hidden = false; $('retry').hidden = kind === 'webgl';
   renderStart();
@@ -153,6 +157,8 @@ async function renew() {
 
 async function boot() {
   let stopData, first, room;
+  if (embed && !booted) $('first').hidden = true;  // the site's clip covers the frame until the tour says it is ready; a Retry shows the loading state
+  booted = true;
   try {
     // viewer.js is fetched together with the data, not after it
     [manifest, options, stopData, plan, V] = await Promise.all([...['manifest.json', 'options.json', 'stops.json', 'plan.json'].map(getJson), V ?? import('./viewer.js')]);
@@ -205,7 +211,7 @@ async function boot() {
     try { kept = JSON.parse(sessionStorage.getItem('bch52.pose')); } catch { /* no storage */ }
     if (V.built()) Object.assign(STRINGS, CHANGED);
     if (V.built() && others.length) Object.assign(STRINGS, MANY);
-    if (V.built() && !bare) from = startAt(hash.get('at'), kept, everyStop(), V.network().floors);
+    if (V.built() && !bare) from = startAt(hash.get('at'), embed ? null : kept, everyStop(), V.network().floors);
   }
   Object.assign(V.pose, { x: first.pos[0], y: first.pos[1], yaw: first.yaw, pitch: first.pitch });
   if (bare) for (const k of ['x', 'y', 'yaw', 'pitch']) if (query.has(k)) V.pose[k] = Number(query.get(k));  // camera for a screenshot
@@ -237,6 +243,10 @@ async function boot() {
     V.pose.floor = '201';
     Object.assign(V.pose, { x: first.pos[0], y: first.pos[1], yaw: first.yaw, pitch: first.pitch });
   }
+  // view= (embedded only): the first frame from the site clip's last camera, if it is near the at= stop and makes sense there (embed.js)
+  const floorOf = from.stop?.floor ?? '201', view = embed && V.built() && checkView(parseView(hash.get('view')), from.stop, { stands: (x, y) => V.walkable(x, y, floorOf), floorAt: (x, y) => V.altitude({ floor: floorOf, x, y }) });
+  if (view) { Object.assign(V.pose, { x: view.x, y: view.y, yaw: view.yaw, pitch: view.pitch }); V.holdView({ eye: view.eye, fov: view.fov, aspect: CLIP.aspect }); }
+  opened = from.stop ?? first;
   startState = { key: 'start.button' };
   $('slow').hidden = true;
   tick(); render();
@@ -245,7 +255,7 @@ async function boot() {
   // A reload keeps the visitor where they stood (this tab only; a new visit starts at the front door).
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem('bch52.pose')); } catch { /* no storage: start at the door */ }
-  if (V.built() && !from.kept) saved = null;  // the address names another place: it wins
+  if ((V.built() && !from.kept) || embed) saved = null;  // the address names another place: it wins (embedded: always)
   const back = () => { if (saved && !started && V.walkable(saved.x, saved.y, saved.floor ??= '201')) { Object.assign(V.pose, saved); saved = null; tick(); } };
   back();
   // The other rooms arrive behind the first screen, nearest to the front door first, so each is in place before a visitor can
@@ -262,7 +272,8 @@ async function boot() {
       await V.loadRoom(r.id).catch(() => V.loadRoom(r.id)).then(() => { back(); render(); }, (err) => console.warn(err));  // one retry, then the stop stays "Próximamente"
     }
   })();
-  if (mode() === 'wide') $('start').focus();
+  if (embed) start();
+  else if (mode() === 'wide') $('start').focus();
 }
 
 function start() {
@@ -272,14 +283,15 @@ function start() {
   V.state.onZoom = (on) => $('zoomb').setAttribute('aria-pressed', on);
   V.showPhotos().then(() => { render(); if (photoStop && STEPPER_PHOTO && V.photoHere() === photoStop) V.goToStop(photoStop, true); }, (err) => console.warn(err));  // without them the tour stays in the live 3D
   $('first').classList.add('gone');
+  if (embed) $('first').hidden = true;  // after a Retry: the ready frame shows the rooms, not the fading first screen
   setTimeout(() => { $('first').hidden = true; }, 600);
   $('ui').hidden = false;
   void $('ui').offsetWidth;
   $('ui').classList.add('in');
   layout();
-  places?.began(elsewhere);
+  places?.began(elsewhere && !embed);
   setInterval(tick, 200);
-  setTimeout(() => (store.get('hintSeen') ? afterHint() : openIt(hint)), 240);
+  setTimeout(() => (embed || store.get('hintSeen') ? afterHint() : openIt(hint)), 240);
 }
 
 // --- where the camera is (4.4) --------------------------------------------------------------
@@ -335,6 +347,8 @@ const planSvg = () => `<svg class="plan" viewBox="0.2 0.05 21.2 5.4" preserveAsp
 
 let mapAt = 0;
 function onFrame() {
+  // the first frame drawn after the start (its room in, with its light; with view=, from the clip's camera): told on the next frame, once it shows
+  if (embed && started && !told) { told = true; requestAnimationFrame(() => tell('ready', opened ? atOf(opened) : hash.get('at'))); }
   drawWays(V, t, started);
   for (const b of $('labels').children) {  // marker labels follow their floor ring (4.3)
     const s = everyStop().find((o) => o.id === b.dataset.stop);

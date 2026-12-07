@@ -1,9 +1,25 @@
 {
  "area": "core",
  "flats": {
+  "101": {
+   "z": 1.59,
+   "level": "pb"
+  },
   "201": {
    "z": 4.59,
    "level": "1"
+  },
+  "202": {
+   "z": 4.59,
+   "level": "1"
+  },
+  "301": {
+   "z": 7.59,
+   "level": "2"
+  },
+  "302": {
+   "z": 7.59,
+   "level": "2"
   }
  },
  "floors": [
@@ -759,6 +775,23 @@
   },
   {
    "floors": [
+    "pb_hall",
+    "101"
+   ],
+   "edge": [
+    [
+     17.148,
+     4.206
+    ],
+    [
+     16.217,
+     4.206
+    ]
+   ],
+   "door": "101"
+  },
+  {
+   "floors": [
     "hall_1",
     "201"
    ],
@@ -773,9 +806,83 @@
     ]
    ],
    "door": "201"
+  },
+  {
+   "floors": [
+    "hall_1",
+    "202"
+   ],
+   "edge": [
+    [
+     16.198,
+     6.156
+    ],
+    [
+     17.129,
+     6.156
+    ]
+   ],
+   "door": "202"
+  },
+  {
+   "floors": [
+    "hall_2",
+    "301"
+   ],
+   "edge": [
+    [
+     16.198,
+     4.206
+    ],
+    [
+     17.129,
+     4.206
+    ]
+   ],
+   "door": "301"
+  },
+  {
+   "floors": [
+    "hall_2",
+    "302"
+   ],
+   "edge": [
+    [
+     16.198,
+     6.156
+    ],
+    [
+     17.129,
+     6.156
+    ]
+   ],
+   "door": "302"
   }
  ],
  "doors": [
+  {
+   "id": "101",
+   "hinge": [
+    16.217,
+    4.1426
+   ],
+   "leaf": 0.932,
+   "shut": [
+    17.1481,
+    4.1904
+   ],
+   "open": [
+    16.2281,
+    3.2104
+   ],
+   "objects": [
+    "sala_comedor_cocina_door_D1_leaf",
+    "sala_comedor_cocina_door_D1_handle"
+   ],
+   "hide": [
+    "sala_comedor_cocina_door_D1_back"
+   ]
+  },
   {
    "id": "201",
    "hinge": [
@@ -790,6 +897,75 @@
    "open": [
     17.1181,
     3.2269
+   ],
+   "objects": [
+    "sala_comedor_cocina_door_D1_leaf",
+    "sala_comedor_cocina_door_D1_handle"
+   ],
+   "hide": [
+    "sala_comedor_cocina_door_D1_back"
+   ]
+  },
+  {
+   "id": "202",
+   "hinge": [
+    17.1292,
+    6.2033
+   ],
+   "leaf": 0.932,
+   "shut": [
+    16.1981,
+    6.1556
+   ],
+   "open": [
+    17.1181,
+    7.1355
+   ],
+   "objects": [
+    "sala_comedor_cocina_door_D1_leaf",
+    "sala_comedor_cocina_door_D1_handle"
+   ],
+   "hide": [
+    "sala_comedor_cocina_door_D1_back"
+   ]
+  },
+  {
+   "id": "301",
+   "hinge": [
+    17.1292,
+    4.1592
+   ],
+   "leaf": 0.932,
+   "shut": [
+    16.1981,
+    4.2069
+   ],
+   "open": [
+    17.1181,
+    3.2269
+   ],
+   "objects": [
+    "sala_comedor_cocina_door_D1_leaf",
+    "sala_comedor_cocina_door_D1_handle"
+   ],
+   "hide": [
+    "sala_comedor_cocina_door_D1_back"
+   ]
+  },
+  {
+   "id": "302",
+   "hinge": [
+    17.1292,
+    6.2033
+   ],
+   "leaf": 0.932,
+   "shut": [
+    16.1981,
+    6.1556
+   ],
+   "open": [
+    17.1181,
+    7.1355
    ],
    "objects": [
     "sala_comedor_cocina_door_D1_leaf",
@@ -904,6 +1080,128 @@
    "object": "S_hall_2_lift_door"
   }
  ],
+ "lifts": [
+  {
+   "floor": "parking_hall",
+   "level": "e",
+   "arrive": {
+    "x": 17.273,
+    "y": 5.18,
+    "z": -1.27,
+    "facing": 0
+   },
+   "leaves": [
+    {
+     "node": "lift_e_leaf_L",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel": 0.47
+    },
+    {
+     "node": "lift_e_leaf_R",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "travel": 0.47
+    }
+   ]
+  },
+  {
+   "floor": "pb_hall",
+   "level": "pb",
+   "arrive": {
+    "x": 17.273,
+    "y": 5.18,
+    "z": 1.59,
+    "facing": 0
+   },
+   "leaves": [
+    {
+     "node": "lift_pb_leaf_L",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel": 0.47
+    },
+    {
+     "node": "lift_pb_leaf_R",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "travel": 0.47
+    }
+   ]
+  },
+  {
+   "floor": "hall_1",
+   "level": "1",
+   "arrive": {
+    "x": 17.273,
+    "y": 5.18,
+    "z": 4.59,
+    "facing": 0
+   },
+   "leaves": [
+    {
+     "node": "lift_1_leaf_L",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel": 0.47
+    },
+    {
+     "node": "lift_1_leaf_R",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "travel": 0.47
+    }
+   ]
+  },
+  {
+   "floor": "hall_2",
+   "level": "2",
+   "arrive": {
+    "x": 17.273,
+    "y": 5.18,
+    "z": 7.59,
+    "facing": 0
+   },
+   "leaves": [
+    {
+     "node": "lift_2_leaf_L",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel": 0.47
+    },
+    {
+     "node": "lift_2_leaf_R",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "travel": 0.47
+    }
+   ]
+  }
+ ],
  "materials": {
   "s_chrome": {
    "color": "#e1e1e1",
@@ -915,10 +1213,13 @@
    "metalness": 0.0,
    "roughness": 0.9
   },
-  "s_lift_door": {
-   "color": "#303032",
-   "metalness": 0.8,
-   "roughness": 0.4
+  "s_lift_light": {
+   "type": "basic",
+   "color": [
+    5.0,
+    3.6,
+    2.1
+   ]
   },
   "s_light_warm": {
    "type": "basic",

@@ -211,9 +211,9 @@
    "bytes": 2210354
   }
  ],
- "shell_bytes": 1092029,
+ "shell_bytes": 1103884,
  "finishes_bytes": 217553,
- "total_bytes": 25755992,
+ "total_bytes": 25898764,
  "empty_bytes": 1607834,
  "photos": {
   "201-balcon-empty-marble_beige": "0818f769ff708325",
@@ -301,16 +301,16 @@
   "scene/closet_lavado.glb": "6a4bb21190",
   "scene/closet_lavado_lm.jpg": "3f0978e0d3",
   "scene/closet_lavado_lm.json": "6eb11c9d5d",
-  "scene/core.glb": "445db0c05e",
-  "scene/core.json": "9645c2b92b",
-  "scene/core_lm.jpg": "e3574c6e72",
-  "scene/core_lm.json": "75cf2ded33",
-  "scene/core_probe.jpg": "db936dd068",
-  "scene/parking.glb": "b48a31e8c5",
+  "scene/core.glb": "3430ed70de",
+  "scene/core.json": "8215290b9a",
+  "scene/core_lm.jpg": "ed8d2b2bd6",
+  "scene/core_lm.json": "3a418ea3a8",
+  "scene/core_probe.jpg": "5982f0e564",
+  "scene/parking.glb": "02588a9218",
   "scene/parking.json": "0c617e70d4",
-  "scene/parking_lm.jpg": "d16c714d38",
-  "scene/parking_lm.json": "a715b1f5bf",
-  "scene/parking_probe.jpg": "46653f5d8f",
+  "scene/parking_lm.jpg": "f67c431341",
+  "scene/parking_lm.json": "c477f6c530",
+  "scene/parking_probe.jpg": "5a54b68b9d",
   "scene/recamara_1.glb": "8581bdb9a4",
   "scene/recamara_1_lm.jpg": "12b404af12",
   "scene/recamara_1_lm.json": "9254920e01",
@@ -370,7 +370,7 @@
   "review/shade_steel-black.jpg": "5cf1870953",
   "review/shade_steel-white.jpg": "ea734966ad"
  },
- "page": "aee63c32ab",
+ "page": "a0f60a17c5",
  "closets": [
   {
    "id": "lavado",
@@ -404,47 +404,7 @@
    "id": "101",
    "path": "flats/101/",
    "z": 1.59,
-   "level": "pb",
-   "door": {
-    "hinge": [
-     16.217,
-     4.1426
-    ],
-    "leaf": 0.932,
-    "shut": [
-     17.1481,
-     4.1904
-    ],
-    "open": [
-     16.2281,
-     3.2104
-    ],
-    "objects": [
-     "sala_comedor_cocina_door_D1_leaf",
-     "sala_comedor_cocina_door_D1_handle"
-    ],
-    "hide": [
-     "sala_comedor_cocina_door_D1_back"
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   },
-   "link": {
-    "floors": [
-     "pb_hall",
-     "101"
-    ],
-    "edge": [
-     [
-      17.148,
-      4.206
-     ],
-     [
-      16.217,
-      4.206
-     ]
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   }
+   "level": "pb"
   },
   {
    "id": "201"
@@ -453,151 +413,31 @@
    "id": "202",
    "path": "flats/202/",
    "z": 4.59,
-   "level": "1",
-   "door": {
-    "hinge": [
-     17.1292,
-     6.2033
-    ],
-    "leaf": 0.932,
-    "shut": [
-     16.1981,
-     6.1556
-    ],
-    "open": [
-     17.1181,
-     7.1355
-    ],
-    "objects": [
-     "sala_comedor_cocina_door_D1_leaf",
-     "sala_comedor_cocina_door_D1_handle"
-    ],
-    "hide": [
-     "sala_comedor_cocina_door_D1_back"
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   },
-   "link": {
-    "floors": [
-     "hall_1",
-     "202"
-    ],
-    "edge": [
-     [
-      16.198,
-      6.156
-     ],
-     [
-      17.129,
-      6.156
-     ]
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   }
+   "level": "1"
   },
   {
    "id": "301",
    "path": "flats/301/",
    "z": 7.59,
-   "level": "2",
-   "door": {
-    "hinge": [
-     17.1292,
-     4.1592
-    ],
-    "leaf": 0.932,
-    "shut": [
-     16.1981,
-     4.2069
-    ],
-    "open": [
-     17.1181,
-     3.2269
-    ],
-    "objects": [
-     "sala_comedor_cocina_door_D1_leaf",
-     "sala_comedor_cocina_door_D1_handle"
-    ],
-    "hide": [
-     "sala_comedor_cocina_door_D1_back"
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   },
-   "link": {
-    "floors": [
-     "hall_2",
-     "301"
-    ],
-    "edge": [
-     [
-      16.198,
-      4.206
-     ],
-     [
-      17.129,
-      4.206
-     ]
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   }
+   "level": "2"
   },
   {
    "id": "302",
    "path": "flats/302/",
    "z": 7.59,
-   "level": "2",
-   "door": {
-    "hinge": [
-     17.1292,
-     6.2033
-    ],
-    "leaf": 0.932,
-    "shut": [
-     16.1981,
-     6.1556
-    ],
-    "open": [
-     17.1181,
-     7.1355
-    ],
-    "objects": [
-     "sala_comedor_cocina_door_D1_leaf",
-     "sala_comedor_cocina_door_D1_handle"
-    ],
-    "hide": [
-     "sala_comedor_cocina_door_D1_back"
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   },
-   "link": {
-    "floors": [
-     "hall_2",
-     "302"
-    ],
-    "edge": [
-     [
-      16.198,
-      6.156
-     ],
-     [
-      17.129,
-      6.156
-     ]
-    ],
-    "test": "TEST DATA from 01-trace D1, until S writes this flat's door and link in core.json"
-   }
+   "level": "2"
   }
  ],
  "areas": [
   {
    "id": "core",
    "lit": true,
-   "bytes": 2137112
+   "bytes": 2259639
   },
   {
    "id": "parking",
    "lit": true,
-   "bytes": 4145599
+   "bytes": 4153989
   }
  ],
  "review": "review/review.json"
