@@ -5,7 +5,7 @@
  "objects": 123,
  "area_m2": 230.3,
  "texels_shared": 0,
- "triangles": 3386,
+ "triangles": 3420,
  "cabins": {
   "px_per_m": 50,
   "area_m2": 48.3,
@@ -15,8 +15,8 @@
  "file": "core_lm.jpg",
  "range": 3.0,
  "samples": 256,
- "bake_seconds": 717,
- "clipped_share": 0.02346968650817871,
+ "bake_seconds": 674,
+ "clipped_share": 0.025305747985839844,
  "white_balance": [
   [
    0.8895,

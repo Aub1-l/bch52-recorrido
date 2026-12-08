@@ -213,7 +213,7 @@
  ],
  "shell_bytes": 1104009,
  "finishes_bytes": 217553,
- "total_bytes": 25735549,
+ "total_bytes": 25775754,
  "empty_bytes": 1607834,
  "photos": {
   "201-balcon-empty-marble_beige": "0818f769ff708325",
@@ -301,11 +301,11 @@
   "scene/closet_lavado.glb": "6a4bb21190",
   "scene/closet_lavado_lm.jpg": "3f0978e0d3",
   "scene/closet_lavado_lm.json": "6eb11c9d5d",
-  "scene/core.glb": "3430ed70de",
-  "scene/core.json": "8215290b9a",
-  "scene/core_lm.jpg": "ed8d2b2bd6",
-  "scene/core_lm.json": "3a418ea3a8",
-  "scene/core_probe.jpg": "5982f0e564",
+  "scene/core.glb": "f46a817834",
+  "scene/core.json": "98c1edc6ab",
+  "scene/core_lm.jpg": "073ab4f78f",
+  "scene/core_lm.json": "bdba9fe510",
+  "scene/core_probe.jpg": "3dbc972cf4",
   "scene/parking.glb": "1ff2da4345",
   "scene/parking.json": "4dd0e3aad6",
   "scene/parking_lm.jpg": "ba5f26ac8e",
@@ -432,7 +432,7 @@
   {
    "id": "core",
    "lit": true,
-   "bytes": 2259639
+   "bytes": 2299844
   },
   {
    "id": "parking",
