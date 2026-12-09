@@ -283,12 +283,14 @@ const doorPanels = [];
 export function standIns() {   // after a room or an area is added, or a zone is taken out
   v.world.traverse((o) => { const real = STANDS_FOR.get(o.name); if (real) o.visible = !real.some((id) => status(id) === 'ready'); });
 }
-// The area the visitor is waiting for: an open doorway to it within 2.5 m, or its front door, asked for or walked at. { id, door } or null.
+// The area the visitor is waiting for: an open doorway to it within 2.5 m while it loads (or failed), or its front door, asked for or walked
+// at. { id, door } or null. With zones (Aubin, 2 Dec 2026) an open doorway into another zone, as from the car park to its hall, is crossed by
+// that zone's button behind the travel card: nothing loads it in place, so it is waited for only once it is loading (a stuck "Cargando").
 export function waitingFor() {
   const f = net.floors.get(v.pose.floor);
   for (const l of f.links) if (!F.drawn(net, l) && F.drawn(net, { pair: [f] })) {
     const id = l.pair.find((g) => g !== f).area, d = net.doors.get(l.door), far = F.distance(l.a, l.b, v.pose.x, v.pose.y);
-    if (l.door ? d && (d.asked || d.wanted) : far <= 2.5) return { id, door: !!l.door };
+    if (l.door ? d && (d.asked || d.wanted) : far <= 2.5 && ['loading', 'failed'].includes(status(id))) return { id, door: !!l.door };
   }
   return null;
 }

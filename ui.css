@@ -300,6 +300,7 @@ svg.plan.away .me { display: none; }
 .building #map { width: 376px; height: 200px; display: flex; gap: 12px; }
 .building #map.off { display: none; }
 .building #maptip { bottom: calc(var(--gutter) + var(--sb) + 208px); }  /* above the 200 px building mini-map, clear of the level picker (Jarvis, 2 Dec) */
+.building:not(.wide) #map { display: none; }   /* wide screens only (3.3; Aubin, 10 Dec 2026: "Wide screens only"): in portrait and compact the chip opens the plan */
 #mapplan { flex: 1; align-self: center; border-radius: 4px; }
 .building #roomsPlan { aspect-ratio: auto; }
 .building.portrait #chip { padding: 7.5px 14px; }
@@ -386,4 +387,3 @@ svg.plan [data-flat].picked .o, #mapplan svg.plan [data-flat]:hover .o { stroke:
 .embed :is(.modal, .card) { inset: var(--embed-below) 0 0; max-height: calc(100dvh - var(--embed-below) - 16px); }
 .embed #spec { max-height: min(86dvh, calc(100dvh - var(--embed-below) - 16px)); }
 .embed:is(.portrait, .compact) #spec { inset: var(--embed-below) 0 0; height: auto; max-height: none; }
-.embed:not(.wide) #map { display: none; }   /* the mini-map is for wide only (3.3; the chip opens the plan): ".building #map" shows it here too, under the price in a low frame */
