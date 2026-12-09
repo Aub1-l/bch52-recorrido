@@ -26,7 +26,7 @@ export function makePlaces(ui) {
   // --- which stop, which level ---------------------------------------------------------------
   const where = (s) => ({ x: s.pos[0], y: s.pos[1], z: V.altitude({ floor: s.floor, x: s.pos[0], y: s.pos[1] }) });
   const list = () => (ui.current()?.area ? common : ui.flat);   // the arrows never cross from the shared areas into a flat, or back
-  const label = (s) => (s.name === 'vestibulo' ? t('room.atLevel', { room: ui.stopName(s), level: t(`level.${s.level}`) }) : ui.stopName(s));   // all four halls share a name
+  const label = (s) => (s.name === 'vestibulo' ? t('room.atLevel', { room: ui.stopName(s), level: t(`level.inline.${s.level}`) }) : ui.stopName(s));   // all four halls share a name; read mid-sentence ("Siguiente: Vestíbulo, nivel 2")
   function tick() {
     if (!V.built()) return;
     const f = floor(V.pose.floor);

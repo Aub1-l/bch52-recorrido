@@ -513,7 +513,7 @@ function updateLabels() {
     if (p && clearTo(s.pos[0], s.pos[1], z + 0.05, 0.05)) all.push({ id: `stop ${s.id}`, s, p });
   }
   ray.far = Infinity;
-  const now = pick([...all.map((o) => ({ id: o.id, x: o.p.x, y: o.p.y, w: state.widthOf?.(o.w ?? o.s) ?? 120 })), ...(closet?.candidates() ?? [])], canvas.clientWidth / 2, canvas.clientHeight / 2, labelled);
+  const now = pick([...all.map((o) => ({ id: o.id, x: o.p.x, y: o.p.y, w: state.widthOf?.(o.w ?? o.s) ?? 120 })), ...(closet?.candidates() ?? [])].filter((o) => !state.covers?.(o)), canvas.clientWidth / 2, canvas.clientHeight / 2, labelled);
   const ways = all.filter((o) => o.w && now.includes(o.id)).map((o) => o.w), show = new Set(all.filter((o) => o.s && now.includes(o.id)).map((o) => o.s.id));
   const key = (list, seen) => [...list.map((w) => `${w.id} ${w.key}`), ...seen].join();
   if (closet?.show(now) || key(ways, show) !== key(state.ways, state.visible)) dirty = true;

@@ -4,7 +4,7 @@
 import { STRINGS } from './strings.js';
 import { BUILDING, CHANGED, MANY } from './strings-building.js';
 import { atOf, startAt } from './address.js';
-import { checkView, CLIP, notifier, parseView } from './embed.js';
+import { checkView, CLIP, embedInsets, language, notifier, parseView, siteCovers } from './embed.js';
 import { drawWays, showPlace, tapWay } from './building-ui.js';
 import { textWidth } from './labels.js';
 import { stopOn } from './places.js';
@@ -28,9 +28,13 @@ const hash = new URLSearchParams(location.hash.slice(1));
 const STEPPER_PHOTO = true;  // UI-SPEC-BUILDING OPEN 8, not decided by Aubin: do the stepper arrows open a stop's photo too? (the Designer's recommendation)
 const bare = query.has('bare');  // scene only, no first screen and no interface: for critic screenshots
 const embed = !bare && hash.get('embed') === '1', tell = embed ? notifier() : null;  // inside the LMB website (embed.js): without it nothing changes
+root.classList.toggle('embed', embed);  // index.html marks it before the first paint, by the same test
+function clearOfSite() { for (const [k, v] of Object.entries(embedInsets(innerWidth))) root.style.setProperty?.(`--embed-${k}`, `${v}px`); }  // for ui.css .embed
+if (embed) { clearOfSite(); addEventListener('resize', clearOfSite); }
 let told = false, opened = null, booted = false;  // the first frame after the start was reported; the stop it opened at; boot() ran once
 
-let lang = ['es', 'en'].includes(hash.get('lang')) ? hash.get('lang') : store.get('lang') === 'en' ? 'en' : 'es';
+const speech = language(hash.get('lang'), embed, store);  // embed.js: inside the website the kept language is neither read nor written
+let lang = speech.lang;
 let controls = store.get('controls') === 'alt' ? 'alt' : 'default';
 let V, manifest, options, stops, plan;  // viewer.js and the four data files
 let eye = 1.6, EXTRA = {};  // from stops.json: eye height, and the plan rooms that have no stop of their own
@@ -77,7 +81,7 @@ const [rooms, finishes, help, spec, hint, lost] = ['rooms', 'finishes', 'help', 
 // --- text and money -------------------------------------------------------------------------
 // a missing string shows the tail of its key (the stop id for `stop.<id>`) instead of throwing
 const t = (key, vars = {}) => (STRINGS[key]?.[lang === 'es' ? 0 : 1] ?? key.split('.').pop()).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? flatVar(k));
-const flatVar = (k) => (k === 'flat' ? shownFlat : k === 'level' && V?.network?.()?.floors.get(shownFlat) ? t(`level.${V.network().floors.get(shownFlat).level}`) : undefined);
+const flatVar = (k) => (k === 'flat' ? shownFlat : k === 'level' && V?.network?.()?.floors.get(shownFlat) ? t(`level.inline.${V.network().floors.get(shownFlat).level}`) : undefined);  // {level} sits mid-sentence: "departamento 201, nivel 2" (code review 17)
 const L = (names) => names[lang];
 // the 'example' wording stays while any option is flagged `example: true` in options.json; with real prices the `.real` strings take over
 const hasExample = () => !options || !!options.flats?.[shownFlat]?.example || options.groups.some((g) => g.options.some((o) => o.example));
@@ -104,7 +108,7 @@ function saveHash() {
 }
 
 function setLang(l) {
-  lang = l; root.lang = l; store.set('lang', l);
+  lang = l; root.lang = l; speech.keep(l);
   document.title = t('doc.title');
   for (const el of all('[data-aria]')) el.setAttribute('aria-label', t(el.dataset.aria));
   for (const el of all('[data-title]')) el.title = t(el.dataset.title);
@@ -193,8 +197,9 @@ async function boot() {
       if (b) jump(everyStop().find((s) => s.id === b.dataset.stop), true);
       return !!b;
     };
-    V.state.onLost = () => { show(lost); layout(); $('reload').focus(); };
+    V.state.onLost = () => { show(lost); layout(); if (!embed) $('reload').focus(); };  // inside the website the tour never takes focus (code review 17)
     V.state.controls = controls;
+    if (embed) V.state.covers = (o) => siteCovers(o, innerWidth);  // the website's logo, menu and button lie there (embed.js)
     window.tour = V.pose;
     for (const m of all('#chip, #map, #roomsPlan')) m.innerHTML = planSvg();
     $('labels').innerHTML = everyStop().map((s) => `<button data-stop="${s.id}" tabindex="-1" hidden><span></span></button>`).join('');
@@ -389,7 +394,7 @@ $('map').addEventListener('keydown', (e) => { if (e.target.closest?.('.levels'))
 function renderFlats() {
   const row = $('flatsRow');
   if (!others.length || !row) return;
-  const net = V.network(), here = net.floors.get(V.pose.floor)?.space, inFlat = flatStops.has(here) ? here : null, level = (id) => t(`level.${net.floors.get(id)?.level}`);
+  const net = V.network(), here = net.floors.get(V.pose.floor)?.space, inFlat = flatStops.has(here) ? here : null, level = (id) => t(`level.inline.${net.floors.get(id)?.level}`);  // mid-sentence
   const ids = ['101', '201', '202', '301', '302'].filter((id) => flatStops.has(id) && net.floors.has(id));
   row.hidden = false;
   row.innerHTML = `<h3 class="sec">${esc(t('flats.title'))}</h3><div class="flats">${ids.map((id) => `<button class="fbtn" data-goflat="${id}"${id === inFlat ? ' aria-current="true"' : ''}`
@@ -399,7 +404,7 @@ function renderFlats() {
 
 // --- everything that depends on language, stop or choices -----------------------------------
 function render() {
-  for (const el of all('[data-t]')) el.textContent = tx(others.length && el.dataset.t === 'spec.summary' ? `spec.summary.${shownFlat === '101' ? '101' : 'two'}` : el.dataset.t);
+  for (const el of all('[data-t]')) el.textContent = tx(embed && el.dataset.t === 'spec.unit' ? 'place.flat.aria' : others.length && el.dataset.t === 'spec.summary' ? `spec.summary.${shownFlat === '101' ? '101' : 'two'}` : el.dataset.t);
   renderStart();
   for (const el of all('[data-rows]')) el.innerHTML = rowsHtml();
   $('helpKeys').innerHTML = ['f', 'm', ...(places ? ['l'] : []), ...(manifest?.views ? ['p', 'zoom'] : []), 'r', 'h', 'esc'].map((k) => `<div>${({ esc: 'Esc', zoom: '+ −' }[k] ?? k.toUpperCase()).split(' ').map((c) => `<kbd>${c}</kbd>`).join('')}<span>${t(`key.${k}`)}</span></div>`).join('');

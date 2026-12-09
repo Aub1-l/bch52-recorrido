@@ -70,3 +70,35 @@ export function fitFov(fov, aspect, screen) {
   const fit = screen > aspect ? 2 * Math.atan(Math.tan(fov * Math.PI / 360) * aspect / screen) * 180 / Math.PI : fov;
   return Math.min(CLIP.fov[1], Math.max(CLIP.fov[0], fit));
 }
+
+// The tour's language (Aubin, 9 Dec 2026). lang=es or lang=en in the address wins. Outside the website, else the language this browser
+// chose last, else Spanish, and every choice is kept for the next visit, as before. Inside it (embed) the kept language is neither read nor
+// written: the site's language never reaches the tour by another way than its address, and the embedded tour never changes the standalone
+// tour's. store: { get(key), set(key, value) }. Returns { lang, keep(l) }: ui.js calls keep with each language it switches to.
+export function language(asked, embed, store) {
+  const lang = ['es', 'en'].includes(asked) ? asked : !embed && store.get('lang') === 'en' ? 'en' : 'es';
+  return { lang, keep: (l) => { if (!embed) store.set('lang', l); } };
+}
+
+// What the LMB website lays over the frame, in the frame's own CSS pixels (the frame is the whole stage), as the site's own test in Aubin's
+// Chrome measured it (coordinator, 9 Dec 2026). "Leave the tour" is 44 px high and 171 (EN) or 197 px (ES) wide; its left and top are 233/128
+// at 1920 x 904, 57/128 at 1440 x 852 and 16/72 on a phone, under the site's logo; the menu bar is at the top centre, up to about 670 px wide.
+// So the tour keeps clear of the top band, y 0 to 64, and of the top-left box: 450 x 190 px in a frame 1000 px wide or more, else 230 x 130,
+// by `gap` (8 to 12 px asked).
+export const SITE = { band: 64, box: { wide: [450, 190], narrow: [230, 130] }, wideFrom: 1000, gap: 12 };
+
+export function siteAreas(width) {   // the band and the box: [x0, y0, x1, y1]
+  const [w, h] = SITE.box[width >= SITE.wideFrom ? 'wide' : 'narrow'];
+  return [[0, 0, width, SITE.band], [0, 0, w, h]];
+}
+// Where the tour's own controls start (ui.css, .embed; ui.js writes them as --embed-top, --embed-left and --embed-below): the top row below
+// the band, beside the box in a wide frame and below it in a narrow one; the sheets on the left, the modals and the cards below the box.
+export function embedInsets(width) {
+  const [w, h] = SITE.box[width >= SITE.wideFrom ? 'wide' : 'narrow'], g = SITE.gap;
+  return width >= SITE.wideFrom ? { top: SITE.band + g, left: w + g, below: h + g } : { top: h + g, left: 0, below: h + g };
+}
+// A label in the scene (centre x, y and width w, 44 px tall as ui.css draws it) that the site would cover, gap included: viewer.js leaves it out.
+export function siteCovers({ x, y, w }, width) {
+  const g = SITE.gap, [l, t, r, b] = [x - w / 2, y - 22, x + w / 2, y + 22];
+  return siteAreas(width).some(([x0, y0, x1, y1]) => l < x1 + g && r > x0 - g && t < y1 + g && b > y0 - g);
+}

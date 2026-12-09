@@ -27,7 +27,7 @@ export function placeText(f, t, { short = false, room = '', stop = f.room } = {}
     return { room, place: t(short ? 'place.short' : 'place.flat', words), aria: t('place.flat.aria', words) };
   }
   const name = t(f.room === 'escalera' ? 'room.escalera' : `stop.${stop}`);
-  if (f.level) return { room: name, place: t(`level.${f.level}`), aria: t(`level.${f.level}`) };
+  if (f.level) return { room: name, place: t(`level.${f.level}`), aria: t(`level.inline.${f.level}`) };   // aria goes mid-sentence: "Estás en Vestíbulo, nivel 2."
   const ends = (key) => { const [lower, upper] = f.between.map((l) => t(`level.${key}.${l}`)); return { lower, upper }; };
   return { room: name, place: t('place.between', ends('code')), aria: t('place.between.aria', ends('inline')), ends: ends('inline') };
 }
