@@ -188,33 +188,33 @@
  "rooms": [
   {
    "id": "sala_comedor_cocina",
-   "bytes": 5130509
+   "bytes": 5130037
   },
   {
    "id": "balcon_calle",
-   "bytes": 1917402
+   "bytes": 1916930
   },
   {
    "id": "recamara_1",
-   "bytes": 3864962
+   "bytes": 3864490
   },
   {
    "id": "bano_1",
-   "bytes": 1451727
+   "bytes": 1451255
   },
   {
    "id": "recamara_2",
-   "bytes": 3084735
+   "bytes": 3084263
   },
   {
    "id": "bano_2",
-   "bytes": 2210354
+   "bytes": 2209882
   }
  ],
  "shell_bytes": 1112899,
  "finishes_bytes": 217553,
- "total_bytes": 25784529,
- "empty_bytes": 1607834,
+ "total_bytes": 25763775,
+ "empty_bytes": 1605026,
  "photos": {
   "201-balcon-empty-marble_beige": "0818f769ff708325",
   "201-balcon-empty-marble_white": "89ddeb36ebc5bbd1",
@@ -279,24 +279,24 @@
   "scene/balcon_calle_lm.json": "f642c3faba",
   "scene/balcon_calle_lm_empty.jpg": "49ffa474dd",
   "scene/balcon_calle_lm_empty.json": "ce4fd3b433",
-  "scene/balcon_calle_probe.jpg": "cbc22787ef",
-  "scene/balcon_calle_probe_empty.jpg": "23a4bd7218",
+  "scene/balcon_calle_probe.jpg": "71ea265398",
+  "scene/balcon_calle_probe_empty.jpg": "b0b2540de8",
   "scene/balcon_calle_room.json": "a8afbfe911",
   "scene/bano_1.glb": "01164e419c",
   "scene/bano_1_lm.jpg": "3f9c127a1b",
   "scene/bano_1_lm.json": "864d7c4ba1",
   "scene/bano_1_lm_empty.jpg": "89d7584453",
   "scene/bano_1_lm_empty.json": "b92d83f9cf",
-  "scene/bano_1_probe.jpg": "7d899afa1b",
-  "scene/bano_1_probe_empty.jpg": "8a23cf1c76",
+  "scene/bano_1_probe.jpg": "844936475c",
+  "scene/bano_1_probe_empty.jpg": "ed8d22cc35",
   "scene/bano_1_room.json": "9c0c7fb4c7",
   "scene/bano_2.glb": "060882f075",
   "scene/bano_2_lm.jpg": "7e342935dc",
   "scene/bano_2_lm.json": "9f31892a1e",
   "scene/bano_2_lm_empty.jpg": "e957d59851",
   "scene/bano_2_lm_empty.json": "4ecc52a275",
-  "scene/bano_2_probe.jpg": "b3bf5511b5",
-  "scene/bano_2_probe_empty.jpg": "4b2e3aa57a",
+  "scene/bano_2_probe.jpg": "15af40144a",
+  "scene/bano_2_probe_empty.jpg": "5b760c6ac5",
   "scene/bano_2_room.json": "d673e7833c",
   "scene/closet_lavado.glb": "6a4bb21190",
   "scene/closet_lavado_lm.jpg": "3f0978e0d3",
@@ -305,35 +305,35 @@
   "scene/core.json": "98c1edc6ab",
   "scene/core_lm.jpg": "073ab4f78f",
   "scene/core_lm.json": "bdba9fe510",
-  "scene/core_probe.jpg": "3dbc972cf4",
-  "scene/parking.glb": "1ff2da4345",
+  "scene/core_probe.jpg": "e0c5515738",
+  "scene/parking.glb": "987cea444c",
   "scene/parking.json": "4dd0e3aad6",
-  "scene/parking_lm.jpg": "ba5f26ac8e",
-  "scene/parking_lm.json": "1149de5ff4",
-  "scene/parking_probe.jpg": "bebd4205c2",
+  "scene/parking_lm.jpg": "96ef7b4a88",
+  "scene/parking_lm.json": "6c2885590b",
+  "scene/parking_probe.jpg": "cabc66a816",
   "scene/recamara_1.glb": "8581bdb9a4",
   "scene/recamara_1_lm.jpg": "12b404af12",
   "scene/recamara_1_lm.json": "9254920e01",
   "scene/recamara_1_lm_empty.jpg": "9aad56f1c6",
   "scene/recamara_1_lm_empty.json": "4b0f3244fb",
-  "scene/recamara_1_probe.jpg": "495acb9f68",
-  "scene/recamara_1_probe_empty.jpg": "26db38043b",
+  "scene/recamara_1_probe.jpg": "0eee886e61",
+  "scene/recamara_1_probe_empty.jpg": "6b7903b556",
   "scene/recamara_1_room.json": "3f4124fd91",
   "scene/recamara_2.glb": "a5283f423e",
   "scene/recamara_2_lm.jpg": "63af9efb16",
   "scene/recamara_2_lm.json": "bf7546860e",
   "scene/recamara_2_lm_empty.jpg": "9f91ce06b6",
   "scene/recamara_2_lm_empty.json": "c80b8da550",
-  "scene/recamara_2_probe.jpg": "e7f811a728",
-  "scene/recamara_2_probe_empty.jpg": "05ed93443b",
+  "scene/recamara_2_probe.jpg": "93257321e9",
+  "scene/recamara_2_probe_empty.jpg": "7650b5547a",
   "scene/recamara_2_room.json": "6d5763f843",
   "scene/sala_comedor_cocina.glb": "093047f929",
   "scene/sala_comedor_cocina_lm.jpg": "2032b24844",
   "scene/sala_comedor_cocina_lm.json": "2a58ee2373",
   "scene/sala_comedor_cocina_lm_empty.jpg": "82d1cef3cd",
   "scene/sala_comedor_cocina_lm_empty.json": "2ee09a32af",
-  "scene/sala_comedor_cocina_probe.jpg": "2166ecf8c4",
-  "scene/sala_comedor_cocina_probe_empty.jpg": "c8f191fb82",
+  "scene/sala_comedor_cocina_probe.jpg": "c6662239c3",
+  "scene/sala_comedor_cocina_probe_empty.jpg": "56d64f5c9b",
   "scene/sala_comedor_cocina_room.json": "44b52e12d7",
   "textures/marble_white.jpg": "7dbf87dbdd",
   "textures/microcement.jpg": "ac7d631eac",
@@ -432,12 +432,12 @@
   {
    "id": "core",
    "lit": true,
-   "bytes": 2299844
+   "bytes": 2299364
   },
   {
    "id": "parking",
    "lit": true,
-   "bytes": 3990673
+   "bytes": 3973231
   }
  ],
  "review": "review/review.json"

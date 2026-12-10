@@ -200,39 +200,39 @@
  "rooms": [
   {
    "id": "sala_comedor_cocina",
-   "bytes": 6589440
+   "bytes": 6588960
   },
   {
    "id": "patio_terraza",
-   "bytes": 2694650
+   "bytes": 2694171
   },
   {
    "id": "recamara_1",
-   "bytes": 3232841
+   "bytes": 3232362
   },
   {
    "id": "bano_1",
-   "bytes": 2089962
+   "bytes": 2089482
   },
   {
    "id": "recamara_2",
-   "bytes": 3392752
+   "bytes": 3392273
   },
   {
    "id": "bano_2",
-   "bytes": 1713795
+   "bytes": 1713316
   },
   {
    "id": "recamara_3",
-   "bytes": 2810737
+   "bytes": 2810258
   },
   {
    "id": "bano_3",
-   "bytes": 1699325
+   "bytes": 1698846
   },
   {
    "id": "sanitario",
-   "bytes": 1872891
+   "bytes": 1872412
   }
  ],
  "shell_bytes": 945938,
@@ -344,24 +344,24 @@
   "scene/bano_1_lm.json": "6298fc0152",
   "scene/bano_1_lm_empty.jpg": "69ffc0f8fc",
   "scene/bano_1_lm_empty.json": "1065f83881",
-  "scene/bano_1_probe.jpg": "a35066dc08",
-  "scene/bano_1_probe_empty.jpg": "5cbae1cdcc",
+  "scene/bano_1_probe.jpg": "ab95f83d0e",
+  "scene/bano_1_probe_empty.jpg": "90c5dfad48",
   "scene/bano_1_room.json": "f4b933c880",
   "scene/bano_2.glb": "dc4ed8d437",
   "scene/bano_2_lm.jpg": "407cc2eb4e",
   "scene/bano_2_lm.json": "ec7ea31be4",
   "scene/bano_2_lm_empty.jpg": "ad91256ada",
   "scene/bano_2_lm_empty.json": "db7adaadad",
-  "scene/bano_2_probe.jpg": "35f1fc4a7b",
-  "scene/bano_2_probe_empty.jpg": "063f770860",
+  "scene/bano_2_probe.jpg": "369a9b2265",
+  "scene/bano_2_probe_empty.jpg": "194ef13ba6",
   "scene/bano_2_room.json": "17a484df21",
   "scene/bano_3.glb": "62868d0283",
   "scene/bano_3_lm.jpg": "746c70cdbb",
   "scene/bano_3_lm.json": "b9099b7ce3",
   "scene/bano_3_lm_empty.jpg": "905177d545",
   "scene/bano_3_lm_empty.json": "9f6b0f3216",
-  "scene/bano_3_probe.jpg": "a6dee1e3e2",
-  "scene/bano_3_probe_empty.jpg": "bbf80bdbe0",
+  "scene/bano_3_probe.jpg": "1920a9a107",
+  "scene/bano_3_probe_empty.jpg": "85da587600",
   "scene/bano_3_room.json": "88c7ad54d6",
   "scene/closet_lavado.glb": "0dfeb9f78b",
   "scene/closet_lavado_lm.jpg": "00a24f5d89",
@@ -371,48 +371,48 @@
   "scene/patio_terraza_lm.json": "8e31f97536",
   "scene/patio_terraza_lm_empty.jpg": "7f8a8e359d",
   "scene/patio_terraza_lm_empty.json": "259dfd32a3",
-  "scene/patio_terraza_probe.jpg": "b972d4a7c2",
-  "scene/patio_terraza_probe_empty.jpg": "0d6b757f07",
+  "scene/patio_terraza_probe.jpg": "1de151239b",
+  "scene/patio_terraza_probe_empty.jpg": "43698d254a",
   "scene/patio_terraza_room.json": "e6facdf207",
   "scene/recamara_1.glb": "af16456be1",
   "scene/recamara_1_lm.jpg": "83c43ee003",
   "scene/recamara_1_lm.json": "d15b9ee1f1",
   "scene/recamara_1_lm_empty.jpg": "fa03ae087e",
   "scene/recamara_1_lm_empty.json": "a0b92ab117",
-  "scene/recamara_1_probe.jpg": "48de3a03eb",
-  "scene/recamara_1_probe_empty.jpg": "56f02bf33d",
+  "scene/recamara_1_probe.jpg": "1a04361a13",
+  "scene/recamara_1_probe_empty.jpg": "95dfede886",
   "scene/recamara_1_room.json": "252a2e00bd",
   "scene/recamara_2.glb": "d07cf9a6af",
   "scene/recamara_2_lm.jpg": "688d75579d",
   "scene/recamara_2_lm.json": "d0e0cfe5e7",
   "scene/recamara_2_lm_empty.jpg": "33419b8bf2",
   "scene/recamara_2_lm_empty.json": "2e624f8d44",
-  "scene/recamara_2_probe.jpg": "6858995225",
-  "scene/recamara_2_probe_empty.jpg": "52c373f971",
+  "scene/recamara_2_probe.jpg": "01fcb8f6c2",
+  "scene/recamara_2_probe_empty.jpg": "d0619d4fff",
   "scene/recamara_2_room.json": "ad4af24205",
   "scene/recamara_3.glb": "4b21356330",
   "scene/recamara_3_lm.jpg": "8168427a8e",
   "scene/recamara_3_lm.json": "7a54a25d19",
   "scene/recamara_3_lm_empty.jpg": "15c5a87b93",
   "scene/recamara_3_lm_empty.json": "75dd4088d4",
-  "scene/recamara_3_probe.jpg": "8dca139045",
-  "scene/recamara_3_probe_empty.jpg": "d1c181b857",
+  "scene/recamara_3_probe.jpg": "c16d854890",
+  "scene/recamara_3_probe_empty.jpg": "465eb6a068",
   "scene/recamara_3_room.json": "e7848465d5",
   "scene/sala_comedor_cocina.glb": "d3d118101a",
   "scene/sala_comedor_cocina_lm.jpg": "d3a6a2e8d2",
   "scene/sala_comedor_cocina_lm.json": "1f7e6c8fe8",
   "scene/sala_comedor_cocina_lm_empty.jpg": "c39f69bfca",
   "scene/sala_comedor_cocina_lm_empty.json": "9baf523b4c",
-  "scene/sala_comedor_cocina_probe.jpg": "47f89b7963",
-  "scene/sala_comedor_cocina_probe_empty.jpg": "fd2ef28898",
+  "scene/sala_comedor_cocina_probe.jpg": "983767eed0",
+  "scene/sala_comedor_cocina_probe_empty.jpg": "084627abf7",
   "scene/sala_comedor_cocina_room.json": "c7714dbee1",
   "scene/sanitario.glb": "73ea18c192",
   "scene/sanitario_lm.jpg": "e392785b7e",
   "scene/sanitario_lm.json": "ad8dcb3c04",
   "scene/sanitario_lm_empty.jpg": "a8dca73a24",
   "scene/sanitario_lm_empty.json": "8ee49fc0e6",
-  "scene/sanitario_probe.jpg": "e5d593946d",
-  "scene/sanitario_probe_empty.jpg": "ee5fcaaa50",
+  "scene/sanitario_probe.jpg": "e2cb885488",
+  "scene/sanitario_probe_empty.jpg": "f6ea098bb7",
   "scene/sanitario_room.json": "4f7a8cc20f"
  },
  "page": "5456bf2d89",
