@@ -3,10 +3,14 @@
 // how-to-move card, and tells the page around it that the first frame is drawn, or that loading failed. With view= that first frame is
 // drawn from the site clip's last camera (viewer.js holdView). Pure functions: tools/embed.test.mjs runs them in node.
 
-// Who may hear that message: the site tested on this computer (http, any port) and LMB's own site. Nothing else, never '*'.
+// Who may hear that message: the site tested on this computer (http, any port), LMB's own site and its public copy on GitHub Pages. Nothing
+// else, never '*'.
 export const ALLOW = {
   local: ['localhost', '127.0.0.1'],   // http on any port
-  production: ['https://lmb-capital.com', 'https://www.lmb-capital.com'],   // LMB's site, exactly as a browser writes an origin (Aubin, 7 Dec 2026)
+  production: ['https://lmb-capital.com', 'https://www.lmb-capital.com',   // LMB's site, exactly as a browser writes an origin (Aubin, 7 Dec 2026)
+    // the site on GitHub Pages, https://aub1-l.github.io/chachalacas-52/ (Aubin, 10 Dec 2026: "can you post the new site on a public github so
+    // i can share it"): his own Pages account. Every site of that account shares this origin, the tour's own copy there too
+    'https://aub1-l.github.io'],
 };
 
 // The site's clips end on a 16:9 frame (1920 x 1080). view= is refused outside these: the lens (vertical field of view, degrees), how far

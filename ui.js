@@ -351,9 +351,12 @@ const planSvg = () => `<svg class="plan" viewBox="0.2 0.05 21.2 5.4" preserveAsp
   <g class="me"><path class="cone" d="M0 0L1.386 -0.8A1.6 1.6 0 0 1 1.386 0.8Z"/><circle r="0.22"/></g></svg>`;
 
 let mapAt = 0;
+// After a start in the car park inside the website, once ready is told: the lift hall's files into the browser's cache when the page is idle,
+// so its button crosses fast (Aubin, 10 Dec 2026: "okay do that"). Nothing is drawn or kept, and a failure says nothing (building.js fetchZone)
+const hallAhead = () => V.current?.() === 'parking' && (window.requestIdleCallback ?? ((f) => setTimeout(f, 500)))(() => V.fetchZone('core'), { timeout: 2000 });
 function onFrame() {
   // the first frame drawn after the start (its room in, with its light; with view=, from the clip's camera): told on the next frame, once it shows
-  if (embed && started && !told) { told = true; requestAnimationFrame(() => tell('ready', opened ? atOf(opened) : hash.get('at'))); }
+  if (embed && started && !told) { told = true; requestAnimationFrame(() => { tell('ready', opened ? atOf(opened) : hash.get('at')); hallAhead(); }); }
   drawWays(V, t, started);
   for (const b of $('labels').children) {  // marker labels follow their floor ring (4.3)
     const s = everyStop().find((o) => o.id === b.dataset.stop);

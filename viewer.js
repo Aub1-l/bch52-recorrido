@@ -56,7 +56,7 @@ const mirrors = [];                // { live, still, at, n }: the planar reflect
 export const stats = { rayMs: 0, drawMs: 0, triangles: 0, calls: 0 };  // last pointer ray and last frame, for measuring (not shown)
 const shift = { x: 0, y: 0, from: [0, 0], to: [0, 0], t0: -1e9 };
 
-export const { walkable, built, where, know, load, status, areaOf, network, altitude, waitingFor, edgeAt, lifts, standing, areasLoading, flatIds, keyOf, gen, zoneOf, current, enter, startZone, zoneDoors, fetchedAhead, liftOpen, liftShut, liftArrived, liftArrival, liftState } = B;
+export const { walkable, built, where, know, load, status, areaOf, network, altitude, waitingFor, edgeAt, lifts, standing, areasLoading, flatIds, keyOf, gen, zoneOf, current, enter, startZone, zoneDoors, fetchedAhead, liftOpen, liftShut, liftArrived, liftArrival, liftState, fetchZone } = B;
 // The other flats of the tour, from ui.js: their files' hashes join the manifest's, so address() finds them (UI-SPEC-BUILDING 3, 5).
 export function setFlats(list) {
   for (const f of list) for (const [path, hash] of Object.entries(f.manifest.files ?? {})) (manifest.files ??= {})[f.path + path] = hash;

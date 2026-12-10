@@ -246,6 +246,14 @@ function ahead(p) {
     v.prefetch(to, areas.get(to));
   }
 }
+// One area's files at once, as ahead() fetches them: into the browser's cache only, once, not with data saver or on a slow link. Nothing is
+// drawn, decoded or kept, and a failure says nothing: its button then loads it as before. ui.js: the lift hall after a car park start inside
+// the website (Aubin, 10 Dec 2026: "okay do that").
+export function fetchZone(id) {
+  if (fetched.has(id) || areas.get(id)?.state !== 'known' || v.slow?.()) return null;
+  fetched.add(id);
+  return v.prefetch(id, areas.get(id));
+}
 export const fetchedAhead = () => [...fetched];   // for the tests
 
 // What stands in for an area that isn't drawn, as seen from one that is: a panel across each open doorway, and opaque glass.
