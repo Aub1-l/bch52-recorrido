@@ -1,18 +1,18 @@
 {
- "res": 1152,
- "px_per_m": 108,
- "fill": 0.61,
- "objects": 15,
- "triangles": 26752,
+ "res": 1024,
+ "px_per_m": 111,
+ "fill": 0.65,
+ "objects": 11,
+ "triangles": 23688,
  "room": "bano_1",
  "file": "bano_1_lm.jpg",
  "range": 3.0,
  "samples": 256,
- "bake_seconds": 178,
+ "bake_seconds": 166,
  "device": [
   "Apple M1 Pro (GPU - 14 cores)"
  ],
- "clipped_share": 0.002874680507330247,
+ "clipped_share": 0.004153251647949219,
  "white_balance": [
   [
    0.8895,

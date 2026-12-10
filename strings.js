@@ -77,6 +77,7 @@ export const STRINGS = {
   "finishes.note.real": ["Elige un acabado para verlo en el espacio.", "Pick a finish to see it in the room."],
   "spec.total.real": ["Total", "Total"],
   "live.finish.real": ["{group}: {option}. Precio: {price}.", "{group}: {option}. Price: {price}."],
+  "spec.fine1.real": ["Los precios son de lista, en pesos mexicanos, y pueden cambiar. Los acabados que se muestran están incluidos.", "Prices are list prices in Mexican pesos and may change. The finishes shown are included."],
   "price.aria": ["Precio de ejemplo: {price}. Ver tu selección.", "Example price: {price}. See your selection."],
   "spec.title": ["Tu selección", "Your selection"],
   "spec.unit": ["Bahía de Chachalacas 52, departamento tipo B (201 o 301)", "Bahía de Chachalacas 52, type B apartment (201 or 301)"],

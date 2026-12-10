@@ -491,8 +491,8 @@ function renderFinishes() {
 
 function renderPrice(animate) {
   const ok = Number.isFinite(basePrice());
-  $('price').hidden = !ok;
-  if (!ok) return;
+  $('price').hidden = !ok || embed;  // inside the website the site shows the price (Aubin, 10 Dec 2026)
+  if ($('price').hidden) return;
   const el = $('total'), text = money(total());
   if (el.textContent !== text) {
     el.dataset.old = el.textContent; el.textContent = text;
@@ -506,7 +506,7 @@ let deltaTimer;
 function priceChanged(before) {  // section 6: the pill swaps and a chip shows the difference
   const d = total() - before, chip = $('delta');
   renderPrice(true);
-  if (!d) return;
+  if (!d || $('price').hidden) return;
   const r = $('price').getBoundingClientRect();
   chip.textContent = `${d > 0 ? '+' : '-'}${money(Math.abs(d))}${hasExample() ? ` ${t('spec.example')}` : ''}`;
   const x = open.includes(finishes) && mode() === 'wide' && finishes.querySelector('.x').getBoundingClientRect();  // wide: beside the sheet's close button, not over it

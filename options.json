@@ -1,7 +1,7 @@
 {
- "note": "Every price and option of the tour (UI-SPEC 5.6). basePrice is Aubin's working figure of 30 Nov 2026. Every option price is an invented example: put the real figure in `price` and set `example` to false. `apply` is read by viewer.js and explained in SCENE-CONTRACT.md; an empty `apply` on a non-base option means the scene has nothing to change yet. A group with `\"hidden\": true` stays in this file but is left out of the tour (finishes sheet, selection card, total): remove the flag once its alternatives exist in the scene.",
+ "note": "Every price and option of the tour (UI-SPEC 5.6). The prices are Aubin's list prices of 10 Dec 2026, in MXN, none an example: `flats` holds each flat's (101: 9,915,000; 201 and 202: 6,375,000; 301 and 302: 6,450,000); the top-level basePrice is 201's, read only by a tour of 201 alone and by tools/validate.py. Every finish is included at no extra cost: each option's price is 0 and not an example, so the price never moves and the finishes only change the look. `apply` is read by viewer.js and explained in SCENE-CONTRACT.md; an empty `apply` on a non-base option means the scene has nothing to change yet. A group with `\"hidden\": true` stays in this file but is left out of the tour (finishes sheet, selection card, total): remove the flag once its alternatives exist in the scene.",
  "currency": "MXN",
- "basePrice": 6200000,
+ "basePrice": 6375000,
  "groups": [
   {
    "id": "countertop",
@@ -44,8 +44,8 @@
       "es": "Cuarzo blanco veteado",
       "en": "Veined white quartz"
      },
-     "price": 65000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/countertop-quartz_white.jpg",
      "apply": {}
     },
@@ -56,8 +56,8 @@
       "es": "Granito negro mate",
       "en": "Honed black granite"
      },
-     "price": 28000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/countertop-granite_honed.jpg",
      "apply": {}
     }
@@ -123,8 +123,8 @@
       "es": "Encino en espiga",
       "en": "Oak herringbone"
      },
-     "price": 95000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/floor-oak_herringbone.jpg",
      "apply": {}
     },
@@ -135,8 +135,8 @@
       "es": "Encino ahumado",
       "en": "Smoked oak"
      },
-     "price": 48000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/floor-oak_smoked.jpg",
      "apply": {}
     }
@@ -195,8 +195,8 @@
       "es": "Mármol blanco",
       "en": "White marble"
      },
-     "price": 72000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/bath_stone-marble_white.jpg",
      "apply": {
       "materials": {
@@ -226,8 +226,8 @@
       "es": "Microcemento gris",
       "en": "Gray microcement"
      },
-     "price": 30000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/bath_stone-microcement.jpg",
      "apply": {
       "materials": {
@@ -257,8 +257,8 @@
       "es": "Travertino fiorito",
       "en": "Fiorito travertine"
      },
-     "price": 45000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/bath_stone-travertine.jpg",
      "apply": {
       "materials": {
@@ -323,8 +323,8 @@
       "es": "Torre de encino con horno",
       "en": "Oak tower with oven"
      },
-     "price": 85000,
-     "example": true,
+     "price": 0,
+     "example": false,
      "swatch": "swatches/oven_tower-oak.jpg",
      "apply": {}
     }
@@ -333,24 +333,24 @@
  ],
  "flats": {
   "101": {
-   "basePrice": 9000000,
-   "example": true
+   "basePrice": 9915000,
+   "example": false
   },
   "201": {
-   "basePrice": 6200000,
-   "example": true
+   "basePrice": 6375000,
+   "example": false
   },
   "202": {
-   "basePrice": 6200000,
-   "example": true
+   "basePrice": 6375000,
+   "example": false
   },
   "301": {
-   "basePrice": 6200000,
-   "example": true
+   "basePrice": 6450000,
+   "example": false
   },
   "302": {
-   "basePrice": 6200000,
-   "example": true
+   "basePrice": 6450000,
+   "example": false
   }
  }
 }

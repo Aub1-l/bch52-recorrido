@@ -211,9 +211,9 @@
    "bytes": 2210354
   }
  ],
- "shell_bytes": 1112317,
+ "shell_bytes": 1112899,
  "finishes_bytes": 217553,
- "total_bytes": 25784062,
+ "total_bytes": 25784529,
  "empty_bytes": 1607834,
  "photos": {
   "201-balcon-empty-marble_beige": "0818f769ff708325",
@@ -370,7 +370,7 @@
   "review/shade_steel-black.jpg": "5cf1870953",
   "review/shade_steel-white.jpg": "ea734966ad"
  },
- "page": "ec8bd43d43",
+ "page": "0226ed723d",
  "closets": [
   {
    "id": "lavado",
